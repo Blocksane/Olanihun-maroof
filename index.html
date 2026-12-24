@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Olanihun Maroof | Data Analyst &amp; Analytics Engineer Portfolio</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-hover: #0ea5e9;
+      --tag-bg: #0f2942;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 2rem 1.25rem 4rem;
+    }
+    .container { max-width: 960px; margin: 0 auto; }
+    header {
+      padding: 2.5rem 0 2rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 2.5rem;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--tag-bg);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 0.9rem;
+    }
+    h1 { font-size: 2.4rem; letter-spacing: -0.02em; margin-bottom: 0.5rem; }
+    .subtitle { color: var(--muted); font-size: 1.1rem; max-width: 720px; margin-bottom: 1.4rem; }
+    .links { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+    .btn {
+      display: inline-block;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+      padding: 0.55rem 1.1rem;
+      border-radius: 8px;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .btn-primary { background: var(--accent); color: #0f172a; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-outline { border: 1px solid var(--border); color: var(--text); }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+    h2 { font-size: 1.45rem; margin-bottom: 1.25rem; }
+    .grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; margin-bottom: 3rem; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.6rem;
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.6rem;
+    }
+    .card h3 { font-size: 1.25rem; }
+    .pill {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #a7f3d0;
+      background: #064e3b;
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+    }
+    .card p { color: var(--muted); margin-bottom: 0.9rem; }
+    .metrics {
+      list-style: none;
+      margin-bottom: 1.1rem;
+      padding-left: 0;
+    }
+    .metrics li {
+      position: relative;
+      padding-left: 1.15rem;
+      margin-bottom: 0.45rem;
+      font-size: 0.95rem;
+    }
+    .metrics li::before {
+      content: "▸";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+    }
+    .tags { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 1.2rem; }
+    .tag {
+      font-size: 0.78rem;
+      color: #cbd5e1;
+      background: #0f172a;
+      border: 1px solid var(--border);
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+    }
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1rem;
+      margin-bottom: 3rem;
+    }
+    .skill-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.1rem;
+    }
+    .skill-box h4 { color: var(--accent); font-size: 0.95rem; margin-bottom: 0.4rem; }
+    .skill-box p { color: var(--muted); font-size: 0.9rem; }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+      border-top: 1px solid var(--border);
+      padding-top: 1.5rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <span class="badge">Available for International Remote Roles</span>
+      <h1>Olanihun Maroof</h1>
+      <p class="subtitle">
+        Data Analyst &amp; Analytics Engineer specializing in cloud data warehousing (BigQuery SQL),
+        high-volume Python &amp; DuckDB pipelines, statistical modeling, and AI-assisted executive reporting.
+      </p>
+      <div class="links">
+        <a class="btn btn-primary" href="mailto:olanihunmaroof@gmail.com">Email Me</a>
+        <a class="btn btn-outline" href="https://github.com/Blocksane" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a class="btn btn-outline" href="https://www.linkedin.com/in/olanihun-maroof-b296a6317/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </div>
+    </header>
+
+    <section>
+      <h2>Featured Production Projects</h2>
+      <div class="grid">
+
+        <!-- Project 3 (Live App) -->
+        <article class="card">
+          <div class="card-top">
+            <h3>AI-Assisted Financial &amp; Executive Analytics App</h3>
+            <span class="pill">Live Web App</span>
+          </div>
+          <p>
+            End-to-end AI analytics tool converting multi-year corporate financial PDFs (10-Ks, earnings releases)
+            into verified KPI tables, trend charts, and strictly grounded executive Q&amp;A.
+          </p>
+          <ul class="metrics">
+            <li>Automated structured JSON extraction of Revenue, Gross Margin %, and Operating Income into downloadable CSVs and charts.</li>
+            <li>Engineered page-level PDF indexing (<code>[Page X]</code>) with strict system grounding rules and a built-in hallucination guard.</li>
+            <li>Deployed with production credential hygiene using encrypted Secrets isolation (zero hardcoded API keys).</li>
+          </ul>
+          <div class="tags">
+            <span class="tag">Python</span>
+            <span class="tag">Streamlit</span>
+            <span class="tag">Google Gemini API</span>
+            <span class="tag">Pandas</span>
+            <span class="tag">Structured JSON</span>
+          </div>
+          <div class="links">
+            <a class="btn btn-primary" href="https://blocksane-ai-financial-analyst.streamlit.app/" target="_blank" rel="noopener noreferrer">Launch Live App</a>
+            <a class="btn btn-outline" href="https://github.com/Blocksane/ai-financial-analyst-app" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
+          </div>
+        </article>
+
+        <!-- Project 2 (NYC Yellow Taxi) -->
+        <article class="card">
+          <div class="card-top">
+            <h3>NYC Yellow Taxi High-Volume Analytics &amp; Tipping Model</h3>
+            <span class="pill">7.12M Rows</span>
+          </div>
+          <p>
+            Reproducible local OLAP pipeline and statistical deep-dive auditing 7.12M real 2026 NYC Yellow Taxi trips
+            to quantify what actually drives passenger tipping behavior.
+          </p>
+          <ul class="metrics">
+            <li>Audited 7,124,755 raw Parquet rows in DuckDB; retained 6.70M clean rows (94.09%) while preserving 2.14M null-passenger rows to avoid vendor selection bias.</li>
+            <li>Confirmed rush-hour tipping lift (+0.85 pp, Welch's <em>t</em> = 11.44, <em>p</em> &lt; 10<sup>-29</sup>) and modeled drivers via OLS regression (<em>R</em><sup>2</sup> = 0.223).</li>
+            <li>Proved traffic duration reduces tips by -0.28 pp/minute (<em>p</em> &lt; 0.001) while trip distance is statistically insignificant once duration is controlled.</li>
+          </ul>
+          <div class="tags">
+            <span class="tag">DuckDB SQL</span>
+            <span class="tag">Python</span>
+            <span class="tag">Parquet</span>
+            <span class="tag">SciPy</span>
+            <span class="tag">Statsmodels OLS</span>
+          </div>
+          <div class="links">
+            <a class="btn btn-primary" href="https://github.com/Blocksane/nyc-taxi-duckdb-analytics" target="_blank" rel="noopener noreferrer">View Analysis &amp; Charts</a>
+            <a class="btn btn-outline" href="https://colab.research.google.com/github/Blocksane/nyc-taxi-duckdb-analytics/blob/main/01_nyc_taxi_duckdb_pipeline.ipynb" target="_blank" rel="noopener noreferrer">Run in Google Colab</a>
+          </div>
+        </article>
+
+        <!-- Project 1 (Olist BigQuery + Looker Studio) -->
+        <article class="card">
+          <div class="card-top">
+            <h3>Cloud Data Warehouse &amp; E-Commerce BI Suite (Olist)</h3>
+            <span class="pill">BigQuery + BI</span>
+          </div>
+          <p>
+            Multi-table cloud warehouse and executive BI dashboard built on 100,000 real Brazilian marketplace orders
+            to diagnose delivery bottlenecks, revenue concentration, and customer review drops.
+          </p>
+          <ul class="metrics">
+            <li>Modeled 7 relational tables in Google BigQuery, resolving order-item and multi-installment payment fan-out joins via CTEs and analytical SQL views.</li>
+            <li>Quantified delivery-delay thresholds driving 1-star review spikes and mapped regional revenue &amp; freight cost ratios.</li>
+            <li>Published an interactive executive dashboard for self-serve KPI monitoring across categories and states.</li>
+          </ul>
+          <div class="tags">
+            <span class="tag">Google BigQuery</span>
+            <span class="tag">SQL Modeling</span>
+            <span class="tag">Looker Studio</span>
+            <span class="tag">Data Warehousing</span>
+            <span class="tag">KPI Design</span>
+          </div>
+          <div class="links">
+            <a class="btn btn-primary" href="https://datastudio.google.com/reporting/ca36c84d-1afd-4d8f-924b-013b882410d6/page/Ri1FG" target="_blank" rel="noopener noreferrer">Live Dashboard</a>
+            <a class="btn btn-outline" href="https://github.com/Blocksane/olist-ecommerce-analytics-bigquery" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section>
+      <h2>Core Technical Stack</h2>
+      <div class="skills-grid">
+        <div class="skill-box">
+          <h4>SQL &amp; Warehousing</h4>
+          <p>Google BigQuery, DuckDB, PostgreSQL, Relational Modeling, CTEs, Window Functions, Data Quality Audits</p>
+        </div>
+        <div class="skill-box">
+          <h4>Python &amp; Statistics</h4>
+          <p>Pandas, NumPy, SciPy (Hypothesis Testing), Statsmodels (OLS Regression), Parquet / ZSTD Pipelines</p>
+        </div>
+        <div class="skill-box">
+          <h4>BI &amp; Storytelling</h4>
+          <p>Looker Studio, Tableau Public, Matplotlib, Seaborn, Executive KPI Design</p>
+        </div>
+        <div class="skill-box">
+          <h4>AI-Enabled Analytics</h4>
+          <p>Google Gemini API, Streamlit, Structured JSON Extraction, Citation-Grounded RAG Workflows</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      &copy; 2026 Olanihun Maroof • Hosted on GitHub Pages
+    </footer>
+  </div>
+</body>
+</html>
