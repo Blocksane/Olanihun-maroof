@@ -135,8 +135,8 @@
       display: flex;
       align-items: center;
       height: 100%;
-      padding: 0 1.75rem;
-      font-size: 0.78rem;
+      padding: 0 1.45rem;
+      font-size: 0.76rem;
       color: #ffffff;
       text-decoration: none;
     }
@@ -321,6 +321,122 @@
       font-size: 0.72rem;
     }
 
+    /* --- Certifications & Credentials Section --- */
+    .certs-section {
+      padding: 3.5rem 3.25rem;
+      text-align: center;
+      border-bottom: 2px solid var(--line);
+      background: #fafafa;
+    }
+
+    .certs-section h3.section-heading {
+      font-size: 1.25rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .certs-intro {
+      color: var(--muted);
+      font-size: 0.92rem;
+      max-width: 640px;
+      margin: 0 auto 2.25rem;
+    }
+
+    .certs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      text-align: center;
+    }
+
+    .cert-card {
+      background: #ffffff;
+      border: 1px solid var(--line-dark);
+      padding: 2rem 1.5rem 1.75rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .cert-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .cert-badge-wrap {
+      width: 96px;
+      height: 96px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.2rem;
+    }
+
+    .cert-badge-wrap img {
+      max-width: 96px;
+      max-height: 96px;
+      width: auto;
+      height: auto;
+      display: block;
+    }
+
+    .cert-emblem {
+      width: 84px;
+      height: 84px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      color: #ffffff;
+    }
+
+    .emblem-simplilearn {
+      background: linear-gradient(135deg, #0f2942 0%, #1d4ed8 100%);
+    }
+
+    .emblem-openlearn {
+      background: linear-gradient(135deg, #0b3c5d 0%, #18bfef 100%);
+    }
+
+    .cert-issuer {
+      font-family: "Source Sans 3", Helvetica, sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.35rem;
+    }
+
+    .cert-card h4 {
+      font-size: 1.02rem;
+      line-height: 1.3;
+      color: var(--ink);
+      margin-bottom: 0.5rem;
+    }
+
+    .cert-meta {
+      font-style: italic;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 0.9rem;
+    }
+
+    .cert-desc {
+      text-align: left;
+      font-size: 0.85rem;
+      line-height: 1.65;
+      color: var(--muted);
+      margin-bottom: 1.35rem;
+      flex-grow: 1;
+    }
+
+    .cert-card .btn {
+      padding: 0.68rem 1.05rem;
+      font-size: 0.71rem;
+    }
+
     /* --- Skills Strip --- */
     .skills-section {
       padding: 3.25rem 4rem;
@@ -451,6 +567,8 @@
         border-bottom: 2px solid var(--line);
       }
       .posts article:last-child { border-bottom: none; }
+      .certs-section { padding: 2.75rem 1.75rem; }
+      .certs-grid { grid-template-columns: 1fr; }
       .skills-section { padding: 2.5rem 1.75rem; }
       .skills-grid { grid-template-columns: repeat(2, 1fr); }
       #footer { grid-template-columns: 1fr; }
@@ -466,8 +584,10 @@
       }
     }
 
-    @media (max-width: 520px) {
-      .nav-links a { padding: 0 1rem; font-size: 0.72rem; }
+    @media (max-width: 640px) {
+      #nav { padding-right: 0.75rem; }
+      .nav-links a { padding: 0 0.7rem; font-size: 0.68rem; }
+      .nav-icons { gap: 0.75rem; }
       .skills-grid { grid-template-columns: 1fr; }
     }
   </style>
@@ -478,7 +598,7 @@
   <header id="intro">
     <h1>Olanihun<br />Maroof</h1>
     <p>
-      Data Analyst &amp; Analytics Engineer skilled in BigQuery SQL, DuckDB, Python, Tableau Public, Looker Studio &amp; AI Analytics.
+      Data Analyst &amp; Analytics Engineer skilled in BigQuery SQL, DuckDB, Python, Tableau Public, Looker Studio, Excel &amp; AI Analytics.
       Available for international remote roles &mdash;
       <a href="#footer">Get in Touch</a> or
       <a href="https://www.linkedin.com/in/olanihun-maroof-b296a6317/" target="_blank" rel="noopener noreferrer">View LinkedIn</a>.
@@ -493,6 +613,7 @@
     <nav id="nav">
       <ul class="nav-links">
         <li><a href="#projects" class="active">Projects</a></li>
+        <li><a href="#certifications">Certifications</a></li>
         <li><a href="#skills">Tech Stack</a></li>
         <li><a href="#footer">Contact</a></li>
       </ul>
@@ -594,6 +715,71 @@
 
       </section>
 
+      <!-- Certifications & Credentials -->
+      <section id="certifications" class="certs-section">
+        <h3 class="section-heading">Certifications &amp; Credentials</h3>
+        <p class="certs-intro">
+          Verified coursework and hands-on training across SQL, Tableau, Excel visualisations, and business analytics.
+        </p>
+
+        <div class="certs-grid">
+
+          <!-- Cert 1: Cisco Data Analytics Essentials -->
+          <article class="cert-card">
+            <div class="cert-badge-wrap">
+              <img src="certificates/data-analytics-essentials.png" alt="Cisco Networking Academy Verified Data Analytics Essentials Badge" />
+            </div>
+            <span class="cert-issuer">Cisco Networking Academy</span>
+            <h4>Data Analytics Essentials</h4>
+            <div class="cert-meta">Issued Dec 28, 2026 &bull; ID: 3c6f6832</div>
+            <p class="cert-desc">
+              Hands-on labs in SQL, Tableau, and Excel covering data acquisition, transformation, statistical analysis, data preparation, and executive storytelling.
+            </p>
+            <div class="actions">
+              <a href="https://www.credly.com/badges/c832420c-b58e-41bf-ac51-7264aed4833e/public_url" target="_blank" rel="noopener noreferrer" class="btn btn-solid">Verify Badge</a>
+              <a href="certificates/DataAnalyticsEssentialsUpdate20261228-22-ymh8bw.pdf" target="_blank" rel="noopener noreferrer" class="btn">View PDF</a>
+            </div>
+          </article>
+
+          <!-- Cert 2: Simplilearn Fundamentals of Business Analytics -->
+          <article class="cert-card">
+            <div class="cert-badge-wrap">
+              <div class="cert-emblem emblem-simplilearn" aria-hidden="true">
+                <i class="fa-solid fa-chart-line"></i>
+              </div>
+            </div>
+            <span class="cert-issuer">Simplilearn SkillUp</span>
+            <h4>Fundamentals of Business Analytics</h4>
+            <div class="cert-meta">Issued Dec 19, 2026 &bull; Code: 11187018</div>
+            <p class="cert-desc">
+              Core business analytics frameworks translating raw operational and financial data into structured KPIs, diagnostic insights, and strategic decisions.
+            </p>
+            <div class="actions">
+              <a href="certificates/business%20analytics.pdf" target="_blank" rel="noopener noreferrer" class="btn">View Certificate</a>
+            </div>
+          </article>
+
+          <!-- Cert 3: The Open University (OpenLearn) -->
+          <article class="cert-card">
+            <div class="cert-badge-wrap">
+              <div class="cert-emblem emblem-openlearn" aria-hidden="true">
+                <i class="fa-solid fa-table-columns"></i>
+              </div>
+            </div>
+            <span class="cert-issuer">The Open University (OpenLearn)</span>
+            <h4>Data Analysis: Visualisations in Excel</h4>
+            <div class="cert-meta">Issued Dec 6, 2026 &bull; Course Code: B126_3</div>
+            <p class="cert-desc">
+              Systematic business decision-making in Microsoft Excel covering univariate &amp; bivariate analysis, histograms, scatter diagrams, and variable relationships.
+            </p>
+            <div class="actions">
+              <a href="certificates/data%20analysis.pdf" target="_blank" rel="noopener noreferrer" class="btn">View Certificate</a>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
       <!-- Core Tech Stack -->
       <section id="skills" class="skills-section">
         <h3>Core Technical Stack</h3>
@@ -608,7 +794,7 @@
           </div>
           <div class="skill-item">
             <h4>BI &amp; Visualization</h4>
-            <p>Tableau Public, Looker Studio, Matplotlib, Seaborn, Executive KPI Design, Storytelling</p>
+            <p>Tableau Public, Looker Studio, Microsoft Excel, Matplotlib, Seaborn, Executive KPI Design</p>
           </div>
           <div class="skill-item">
             <h4>AI Analytics</h4>
