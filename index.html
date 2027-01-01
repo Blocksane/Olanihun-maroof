@@ -3,221 +3,380 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Olanihun Maroof | Data Analyst Portfolio</title>
+  <title>Olanihun Maroof | Data Analyst &amp; BI Portfolio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,700;1,300&family=Source+Sans+3:wght@700;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
   <style>
     :root {
-      --ink: #212931;
-      --muted: #5b646d;
-      --line: #eeeeee;
-      --line-dark: #e2e2e2;
-      --footer-bg: #f5f5f5;
-      --accent: #18bfef;
-      --dark-bg: #1e252d;
+      --ink: #0f172a;
+      --ink-soft: #334155;
+      --muted: #64748b;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --surface-tint: #f0fdfa;
+      --line: #e2e8f0;
+      --line-soft: #f1f5f9;
+      --primary: #0d9488;
+      --primary-dark: #0f766e;
+      --sky: #0ea5e9;
+      --amber: #f59e0b;
+      --dark-bg: #0b1324;
+      --radius-lg: 22px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --shadow-sheet: 0 28px 70px -15px rgba(2, 6, 23, 0.45);
+      --shadow-card: 0 10px 30px -10px rgba(15, 23, 42, 0.08);
+      --shadow-card-hover: 0 20px 42px -12px rgba(13, 148, 136, 0.18);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
 
     body {
-      font-family: "Merriweather", Georgia, serif;
-      font-weight: 300;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       font-size: 15.5px;
-      line-height: 1.9;
+      line-height: 1.75;
       color: var(--ink);
       background-color: var(--dark-bg);
       background-image:
-        linear-gradient(180deg, rgba(18, 24, 32, 0.72) 0%, rgba(30, 37, 45, 0.92) 55%, #1e252d 100%),
-        radial-gradient(circle at 20% 20%, rgba(24, 191, 239, 0.16), transparent 45%),
-        radial-gradient(circle at 80% 10%, rgba(56, 189, 248, 0.12), transparent 40%),
-        repeating-linear-gradient(90deg, rgba(255,255,255,0.025) 0 1px, transparent 1px 64px),
-        repeating-linear-gradient(0deg, rgba(255,255,255,0.025) 0 1px, transparent 1px 64px);
+        radial-gradient(circle at 12% 14%, rgba(20, 184, 166, 0.24), transparent 38%),
+        radial-gradient(circle at 86% 10%, rgba(14, 165, 233, 0.22), transparent 40%),
+        radial-gradient(circle at 52% 48%, rgba(245, 158, 11, 0.08), transparent 42%),
+        linear-gradient(180deg, #0b1324 0%, #0f1b33 50%, #0b1324 100%);
       background-attachment: fixed;
+      -webkit-font-smoothing: antialiased;
     }
 
-    h1, h2, h3, h4, .nav-links a, .btn, .meta, .label {
-      font-family: "Source Sans 3", Helvetica, sans-serif;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      font-weight: 900;
+    h1, h2, h3, h4, .btn, .nav-links a, .eyebrow, .stat-num {
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
     }
 
-    a { color: inherit; transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease; }
+    a {
+      color: inherit;
+      transition: all 0.22s ease;
+    }
 
-    /* --- 1. Full-Screen Hero Intro --- */
+    /* --- 1. Welcoming Hero Intro --- */
     #intro {
-      min-height: 88vh;
+      position: relative;
+      min-height: 82vh;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
       color: #ffffff;
-      padding: 4rem 1.5rem 3rem;
-      max-width: 820px;
+      padding: 4.5rem 1.5rem 3.5rem;
+      max-width: 920px;
       margin: 0 auto;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.45rem 1.05rem;
+      border-radius: 999px;
+      background: rgba(20, 184, 166, 0.14);
+      border: 1px solid rgba(45, 212, 191, 0.35);
+      color: #99f6e4;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      margin-bottom: 1.5rem;
+      backdrop-filter: blur(8px);
+    }
+
+    .status-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #2dd4bf;
+      box-shadow: 0 0 0 0 rgba(45, 212, 191, 0.7);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(45, 212, 191, 0.7); }
+      70% { box-shadow: 0 0 0 9px rgba(45, 212, 191, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(45, 212, 191, 0); }
     }
 
     #intro h1 {
       font-size: clamp(2.6rem, 6vw, 4.4rem);
+      font-weight: 800;
       line-height: 1.08;
-      margin-bottom: 1.25rem;
+      letter-spacing: -0.03em;
+      margin-bottom: 1rem;
     }
 
-    #intro p {
-      font-style: italic;
-      font-size: 1.1rem;
-      color: rgba(255, 255, 255, 0.86);
+    .gradient-name {
+      background: linear-gradient(120deg, #ffffff 15%, #5eead4 62%, #38bdf8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-role {
+      font-size: clamp(1.05rem, 2.2vw, 1.32rem);
+      font-weight: 500;
+      color: #e2e8f0;
+      margin-bottom: 1rem;
+    }
+
+    #intro p.hero-bio {
+      font-size: 1.02rem;
+      color: #cbd5e1;
       max-width: 680px;
-      margin-bottom: 2.2rem;
+      margin-bottom: 2rem;
     }
 
-    #intro p a {
-      color: #ffffff;
-      text-decoration: none;
-      border-bottom: 1px dotted rgba(255, 255, 255, 0.65);
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.9rem;
+      margin-bottom: 2.75rem;
     }
 
-    #intro p a:hover {
-      color: var(--accent);
-      border-bottom-color: transparent;
-    }
-
-    .scroll-down {
+    .btn-hero-primary {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      width: 56px;
-      height: 56px;
-      border-radius: 50%;
-      border: 2px solid #ffffff;
+      gap: 0.55rem;
+      padding: 0.9rem 1.75rem;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #14b8a6 0%, #0ea5e9 100%);
       color: #ffffff;
+      font-weight: 700;
+      font-size: 0.9rem;
       text-decoration: none;
-      font-size: 1.15rem;
+      box-shadow: 0 12px 28px -8px rgba(20, 184, 166, 0.55);
     }
 
-    .scroll-down:hover {
-      border-color: var(--accent);
-      color: var(--accent);
+    .btn-hero-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 34px -8px rgba(14, 165, 233, 0.65);
+    }
+
+    .btn-hero-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.9rem 1.65rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-decoration: none;
+      backdrop-filter: blur(8px);
+    }
+
+    .btn-hero-ghost:hover {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: #5eead4;
+      color: #99f6e4;
+      transform: translateY(-2px);
+    }
+
+    /* Quick Impact Stats Bar */
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(130px, 1fr));
+      gap: 0.85rem;
+      width: 100%;
+      max-width: 780px;
+    }
+
+    .hero-stat {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: var(--radius-md);
+      padding: 1rem 0.9rem;
+      backdrop-filter: blur(10px);
+    }
+
+    .stat-num {
+      display: block;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.2;
+    }
+
+    .stat-label {
+      display: block;
+      font-size: 0.76rem;
+      color: #94a3b8;
+      margin-top: 0.2rem;
     }
 
     /* --- Wrapper for Nav + Main Sheet + Footer --- */
     .wrapper {
-      max-width: 1120px;
+      max-width: 1140px;
       margin: 0 auto;
       padding: 0 1.25rem 4rem;
     }
 
-    /* --- 2. Sticky-Style Navigation Bar --- */
+    /* --- 2. Sticky Glass Navigation Bar --- */
     #nav {
       position: sticky;
-      top: 0;
-      z-index: 50;
+      top: 12px;
+      z-index: 60;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: rgba(30, 37, 45, 0.92);
-      backdrop-filter: blur(8px);
-      height: 60px;
-      padding-right: 1.5rem;
+      background: rgba(15, 23, 42, 0.86);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 16px;
+      height: 62px;
+      padding: 0 1.15rem 0 0.75rem;
+      margin-bottom: 1.25rem;
+      box-shadow: 0 14px 32px -12px rgba(2, 6, 23, 0.55);
     }
 
     .nav-links {
       display: flex;
       list-style: none;
-      height: 100%;
+      gap: 0.35rem;
+      align-items: center;
     }
 
     .nav-links a {
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      height: 100%;
-      padding: 0 1.45rem;
-      font-size: 0.76rem;
-      color: #ffffff;
+      padding: 0.52rem 1.05rem;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #cbd5e1;
       text-decoration: none;
     }
 
-    .nav-links a.active {
-      background: #ffffff;
-      color: var(--ink);
+    .nav-links a:hover {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.08);
     }
 
-    .nav-links a:not(.active):hover {
-      background: rgba(255, 255, 255, 0.1);
-      color: var(--accent);
+    .nav-links a.active {
+      background: linear-gradient(135deg, #14b8a6 0%, #0ea5e9 100%);
+      color: #ffffff;
+      box-shadow: 0 6px 16px -6px rgba(20, 184, 166, 0.6);
     }
 
     .nav-icons {
       display: flex;
       list-style: none;
-      gap: 1.15rem;
+      gap: 0.55rem;
     }
 
     .nav-icons a {
-      color: #ffffff;
-      font-size: 1.05rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      color: #cbd5e1;
+      background: rgba(255, 255, 255, 0.06);
+      font-size: 0.95rem;
       text-decoration: none;
     }
 
-    .nav-icons a:hover { color: var(--accent); }
+    .nav-icons a:hover {
+      color: #ffffff;
+      background: rgba(20, 184, 166, 0.28);
+      transform: translateY(-1px);
+    }
 
-    /* --- Main White Editorial Sheet --- */
+    /* --- Main White Content Sheet --- */
     #main {
-      background: #ffffff;
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sheet);
     }
 
-    /* --- Featured Project (Top Full-Width Card) --- */
-    .featured {
-      padding: 4.5rem 4.5rem 4rem;
-      text-align: center;
-      border-bottom: 2px solid var(--line);
-    }
-
-    .date-line {
-      display: flex;
+    .eyebrow {
+      display: inline-flex;
       align-items: center;
-      justify-content: center;
-      gap: 1.5rem;
-      margin-bottom: 1.75rem;
-      color: var(--muted);
-      font-style: italic;
-      font-size: 0.92rem;
+      gap: 0.45rem;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--primary-dark);
+      background: var(--surface-tint);
+      border: 1px solid #ccfbf1;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      margin-bottom: 1.15rem;
     }
 
-    .date-line::before,
-    .date-line::after {
-      content: "";
-      flex: 1;
-      height: 1px;
-      background: var(--line);
+    /* --- Featured Project (Top Spotlight) --- */
+    .featured {
+      padding: 4rem 4rem 3.5rem;
+      text-align: center;
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      border-bottom: 1px solid var(--line);
     }
 
     .featured h2 {
-      font-size: clamp(1.85rem, 3.6vw, 2.75rem);
-      line-height: 1.18;
+      font-size: clamp(1.85rem, 3.4vw, 2.65rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.16;
       max-width: 820px;
-      margin: 0 auto 1.25rem;
+      margin: 0 auto 1rem;
+      color: var(--ink);
     }
 
     .featured h2 a { text-decoration: none; }
-    .featured h2 a:hover { color: var(--accent); }
+    .featured h2 a:hover { color: var(--primary); }
 
-    .featured p {
-      max-width: 720px;
-      margin: 0 auto 2.25rem;
-      color: var(--muted);
+    .featured p.lead {
+      max-width: 740px;
+      margin: 0 auto 1.45rem;
+      color: var(--ink-soft);
+      font-size: 0.98rem;
     }
+
+    .kpi-chips {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.6rem;
+      margin-bottom: 2rem;
+    }
+
+    .kpi-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--ink-soft);
+      background: #ffffff;
+      border: 1px solid var(--line);
+      padding: 0.35rem 0.8rem;
+      border-radius: 999px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+
+    .kpi-chip i { color: var(--primary); font-size: 0.78rem; }
 
     .image-frame {
       display: block;
       overflow: hidden;
+      border-radius: var(--radius-md);
       background: #0f172a;
       border: 1px solid var(--line);
-      margin-bottom: 2rem;
+      box-shadow: 0 14px 34px -14px rgba(15, 23, 42, 0.22);
+      margin-bottom: 1.85rem;
     }
 
     .image-frame img {
@@ -227,7 +386,7 @@
       aspect-ratio: 16 / 9;
       object-fit: cover;
       object-position: top;
-      transition: transform 0.35s ease;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .image-frame:hover img {
@@ -242,256 +401,375 @@
     }
 
     .btn {
-      display: inline-block;
-      padding: 0.9rem 1.85rem;
-      font-size: 0.78rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.76rem 1.4rem;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
       text-decoration: none;
-      border: 2px solid var(--ink);
+      border: 1.5px solid var(--line);
       color: var(--ink);
-      background: transparent;
+      background: #ffffff;
       cursor: pointer;
     }
 
     .btn:hover {
-      border-color: var(--accent);
-      color: var(--accent);
+      border-color: var(--primary);
+      color: var(--primary-dark);
+      background: var(--surface-tint);
+      transform: translateY(-1px);
     }
 
     .btn-solid {
-      background: var(--ink);
+      background: linear-gradient(135deg, #0d9488 0%, #0284c7 100%);
+      border-color: transparent;
       color: #ffffff;
+      box-shadow: 0 8px 20px -8px rgba(13, 148, 136, 0.55);
     }
 
     .btn-solid:hover {
-      background: var(--accent);
-      border-color: var(--accent);
+      background: linear-gradient(135deg, #0f766e 0%, #0369a1 100%);
+      border-color: transparent;
       color: #ffffff;
+      box-shadow: 0 12px 24px -8px rgba(2, 132, 199, 0.55);
     }
 
-    /* --- 3. Three-Column Project Grid --- */
+    /* --- 3. Balanced 2x2 Project Grid --- */
+    .projects-wrap {
+      padding: 3.5rem 3.25rem;
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .section-header h3 {
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin-bottom: 0.45rem;
+    }
+
+    .section-header p {
+      color: var(--muted);
+      font-size: 0.94rem;
+      max-width: 620px;
+      margin: 0 auto;
+    }
+
     .posts {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      border-bottom: 2px solid var(--line);
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.85rem;
     }
 
-    .posts article {
-      padding: 2.75rem 2rem;
-      text-align: center;
+    .project-card {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 1.75rem;
       display: flex;
       flex-direction: column;
-      border-right: 2px solid var(--line);
+      box-shadow: var(--shadow-card);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
     }
 
-    .posts article:nth-child(3n) { border-right: none; }
-
-    .posts .meta {
-      font-family: "Merriweather", Georgia, serif;
-      text-transform: none;
-      letter-spacing: 0;
-      font-weight: 300;
-      font-style: italic;
-      font-size: 0.82rem;
-      color: var(--muted);
-      margin-bottom: 0.65rem;
+    .project-card:hover {
+      transform: translateY(-5px);
+      border-color: #99f6e4;
+      box-shadow: var(--shadow-card-hover);
     }
 
-    .posts h3 {
-      font-size: 1.2rem;
-      line-height: 1.28;
+    .card-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .tech-pill {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: #0f766e;
+      background: #f0fdfa;
+      border: 1px solid #ccfbf1;
+      padding: 0.22rem 0.62rem;
+      border-radius: 999px;
+    }
+
+    .tech-pill.sky {
+      color: #0369a1;
+      background: #f0f9ff;
+      border-color: #bae6fd;
+    }
+
+    .tech-pill.amber {
+      color: #b45309;
+      background: #fffbeb;
+      border-color: #fde68a;
+    }
+
+    .badge-new {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #ffffff;
+      background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);
+      padding: 0.22rem 0.6rem;
+      border-radius: 999px;
+    }
+
+    .project-card h3 {
+      font-size: 1.24rem;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      line-height: 1.3;
+      margin-bottom: 1.1rem;
+      color: var(--ink);
+    }
+
+    .project-card h3 a { text-decoration: none; }
+    .project-card h3 a:hover { color: var(--primary); }
+
+    .project-card .image-frame {
       margin-bottom: 1.25rem;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px -12px rgba(15, 23, 42, 0.25);
     }
 
-    .posts h3 a { text-decoration: none; }
-    .posts h3 a:hover { color: var(--accent); }
-
-    .posts .image-frame { margin-bottom: 1.4rem; }
-
-    .posts p {
-      text-align: left;
-      color: var(--muted);
-      font-size: 0.88rem;
-      line-height: 1.75;
-      margin-bottom: 1.5rem;
+    .project-card p {
+      color: var(--ink-soft);
+      font-size: 0.9rem;
+      line-height: 1.72;
+      margin-bottom: 1.45rem;
       flex-grow: 1;
     }
 
-    .posts .btn {
-      padding: 0.72rem 1.15rem;
-      font-size: 0.72rem;
+    .project-card .actions {
+      justify-content: flex-start;
     }
 
-    /* --- Certifications & Credentials Section --- */
+    .project-card .btn {
+      padding: 0.66rem 1.15rem;
+      font-size: 0.78rem;
+    }
+
+    /* --- 4. Certifications & Credentials --- */
     .certs-section {
-      padding: 3.5rem 3.25rem;
-      text-align: center;
-      border-bottom: 2px solid var(--line);
-      background: #fafafa;
-    }
-
-    .certs-section h3.section-heading {
-      font-size: 1.25rem;
-      margin-bottom: 0.5rem;
-    }
-
-    .certs-intro {
-      color: var(--muted);
-      font-size: 0.92rem;
-      max-width: 640px;
-      margin: 0 auto 2.25rem;
+      padding: 3.75rem 3.25rem;
+      background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+      border-bottom: 1px solid var(--line);
     }
 
     .certs-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 1.5rem;
-      text-align: center;
     }
 
     .cert-card {
       background: #ffffff;
-      border: 1px solid var(--line-dark);
-      padding: 2rem 1.5rem 1.75rem;
+      border: 1px solid var(--line);
+      border-top: 4px solid var(--primary);
+      border-radius: 16px;
+      padding: 2rem 1.5rem 1.65rem;
+      text-align: center;
       display: flex;
       flex-direction: column;
       align-items: center;
-      transition: border-color 0.2s ease, transform 0.2s ease;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
 
+    .cert-card:nth-child(2) { border-top-color: var(--sky); }
+    .cert-card:nth-child(3) { border-top-color: var(--amber); }
+
     .cert-card:hover {
-      border-color: var(--accent);
-      transform: translateY(-2px);
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-card-hover);
     }
 
     .cert-badge-wrap {
-      width: 96px;
-      height: 96px;
+      width: 92px;
+      height: 92px;
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 1.2rem;
+      margin-bottom: 1.15rem;
     }
 
     .cert-badge-wrap img {
-      max-width: 96px;
-      max-height: 96px;
+      max-width: 92px;
+      max-height: 92px;
       width: auto;
       height: auto;
       display: block;
     }
 
     .cert-emblem {
-      width: 84px;
-      height: 84px;
-      border-radius: 16px;
+      width: 78px;
+      height: 78px;
+      border-radius: 18px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 2rem;
+      font-size: 1.85rem;
       color: #ffffff;
+      box-shadow: 0 10px 20px -8px rgba(15, 23, 42, 0.25);
     }
 
     .emblem-simplilearn {
-      background: linear-gradient(135deg, #0f2942 0%, #1d4ed8 100%);
+      background: linear-gradient(135deg, #0284c7 0%, #2563eb 100%);
     }
 
     .emblem-openlearn {
-      background: linear-gradient(135deg, #0b3c5d 0%, #18bfef 100%);
+      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
     }
 
     .cert-issuer {
-      font-family: "Source Sans 3", Helvetica, sans-serif;
       font-size: 0.72rem;
       font-weight: 700;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--accent);
+      color: var(--primary-dark);
       margin-bottom: 0.35rem;
     }
 
     .cert-card h4 {
-      font-size: 1.02rem;
+      font-size: 1.05rem;
+      font-weight: 700;
       line-height: 1.3;
       color: var(--ink);
-      margin-bottom: 0.5rem;
+      margin-bottom: 0.45rem;
     }
 
     .cert-meta {
-      font-style: italic;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: var(--muted);
-      margin-bottom: 0.9rem;
+      margin-bottom: 0.85rem;
     }
 
     .cert-desc {
       text-align: left;
-      font-size: 0.85rem;
+      font-size: 0.86rem;
       line-height: 1.65;
-      color: var(--muted);
+      color: var(--ink-soft);
       margin-bottom: 1.35rem;
       flex-grow: 1;
     }
 
     .cert-card .btn {
-      padding: 0.68rem 1.05rem;
-      font-size: 0.71rem;
+      padding: 0.62rem 1rem;
+      font-size: 0.75rem;
     }
 
-    /* --- Skills Strip --- */
+    /* --- 5. Core Technical Stack --- */
     .skills-section {
-      padding: 3.25rem 4rem;
-      text-align: center;
-    }
-
-    .skills-section h3 {
-      font-size: 1.15rem;
-      margin-bottom: 1.75rem;
+      padding: 3.75rem 3.25rem;
+      background: #ffffff;
     }
 
     .skills-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 1.5rem;
-      text-align: left;
+      gap: 1.25rem;
     }
 
+    .skill-item {
+      background: var(--surface-alt);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 1.45rem;
+      transition: transform 0.22s ease, border-color 0.22s ease;
+    }
+
+    .skill-item:hover {
+      transform: translateY(-3px);
+      border-color: #99f6e4;
+    }
+
+    .skill-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.05rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .icon-teal { background: #ccfbf1; color: #0f766e; }
+    .icon-sky { background: #e0f2fe; color: #0369a1; }
+    .icon-amber { background: #fef3c7; color: #b45309; }
+    .icon-indigo { background: #e0e7ff; color: #4338ca; }
+
     .skill-item h4 {
-      font-size: 0.78rem;
-      margin-bottom: 0.45rem;
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
       color: var(--ink);
     }
 
-    .skill-item p {
-      font-size: 0.86rem;
-      line-height: 1.65;
-      color: var(--muted);
+    .skill-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
     }
 
-    /* --- 4. Split Contact Footer --- */
+    .skill-pill {
+      font-size: 0.76rem;
+      font-weight: 500;
+      color: var(--ink-soft);
+      background: #ffffff;
+      border: 1px solid var(--line);
+      padding: 0.24rem 0.58rem;
+      border-radius: 8px;
+    }
+
+    /* --- 6. Warm & Inviting Contact Footer --- */
     #footer {
-      background: var(--footer-bg);
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      border-top: 2px solid var(--line-dark);
+      grid-template-columns: 1.15fr 1fr;
+      background: linear-gradient(135deg, #0f172a 0%, #115e59 100%);
+      color: #ffffff;
     }
 
     .footer-left {
-      padding: 3.5rem 3.5rem;
-      border-right: 2px solid var(--line-dark);
+      padding: 3.5rem 3.25rem;
       display: flex;
       flex-direction: column;
       justify-content: center;
+      border-right: 1px solid rgba(255, 255, 255, 0.12);
     }
 
     .footer-left h3 {
-      font-size: 1.15rem;
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
       margin-bottom: 0.85rem;
     }
 
     .footer-left p {
-      color: var(--muted);
-      font-size: 0.94rem;
-      margin-bottom: 1.65rem;
+      color: #cbd5e1;
+      font-size: 0.95rem;
+      margin-bottom: 1.75rem;
+      max-width: 460px;
     }
 
     .footer-left .actions { justify-content: flex-start; }
@@ -499,118 +777,159 @@
     .footer-right {
       display: flex;
       flex-direction: column;
+      background: rgba(15, 23, 42, 0.35);
     }
 
     .contact-row {
       display: grid;
-      grid-template-columns: 120px 1fr;
+      grid-template-columns: 110px 1fr;
       align-items: center;
-      padding: 2rem 3rem;
-      border-bottom: 2px solid var(--line-dark);
+      padding: 1.75rem 2.75rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
       flex: 1;
     }
 
     .contact-row:last-child { border-bottom: none; }
 
     .contact-row .label {
-      font-size: 0.76rem;
-      color: var(--muted);
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #99f6e4;
     }
 
     .contact-row p, .contact-row a {
-      font-size: 0.94rem;
-      color: var(--ink);
+      font-size: 0.95rem;
+      color: #f8fafc;
       text-decoration: none;
     }
 
-    .contact-row a:hover { color: var(--accent); }
+    .contact-row a:hover { color: #5eead4; }
 
     .social-circles {
       display: flex;
-      gap: 0.75rem;
+      gap: 0.7rem;
     }
 
     .social-circles a {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      border: 2px solid var(--line-dark);
-      color: var(--ink);
-      font-size: 0.95rem;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      font-size: 0.98rem;
     }
 
     .social-circles a:hover {
-      border-color: var(--accent);
-      color: var(--accent);
+      background: #14b8a6;
+      border-color: #14b8a6;
+      color: #ffffff;
+      transform: translateY(-2px);
     }
 
     .copyright {
       text-align: center;
-      color: rgba(255, 255, 255, 0.45);
-      font-family: "Source Sans 3", Helvetica, sans-serif;
-      font-size: 0.75rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      margin-top: 2.5rem;
+      color: #94a3b8;
+      font-size: 0.8rem;
+      margin-top: 2rem;
+    }
+
+    /* Subtle Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .status-dot { animation: none; }
     }
 
     /* --- Responsive Mobile Layout --- */
     @media (max-width: 960px) {
       .featured { padding: 3rem 1.75rem; }
+      .projects-wrap, .certs-section, .skills-section { padding: 2.75rem 1.5rem; }
       .posts { grid-template-columns: 1fr; }
-      .posts article {
-        padding: 2.75rem 1.75rem;
-        border-right: none;
-        border-bottom: 2px solid var(--line);
-      }
-      .posts article:last-child { border-bottom: none; }
-      .certs-section { padding: 2.75rem 1.75rem; }
       .certs-grid { grid-template-columns: 1fr; }
-      .skills-section { padding: 2.5rem 1.75rem; }
       .skills-grid { grid-template-columns: repeat(2, 1fr); }
+      .hero-stats { grid-template-columns: repeat(2, 1fr); }
       #footer { grid-template-columns: 1fr; }
       .footer-left {
         padding: 2.5rem 1.75rem;
         border-right: none;
-        border-bottom: 2px solid var(--line-dark);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
       }
       .contact-row {
         grid-template-columns: 1fr;
         gap: 0.35rem;
-        padding: 1.5rem 1.75rem;
+        padding: 1.4rem 1.75rem;
       }
     }
 
     @media (max-width: 640px) {
-      #nav { padding-right: 0.75rem; }
-      .nav-links a { padding: 0 0.7rem; font-size: 0.68rem; }
-      .nav-icons { gap: 0.75rem; }
+      #nav { padding: 0 0.65rem; height: 56px; }
+      .nav-links a { padding: 0.45rem 0.65rem; font-size: 0.72rem; }
+      .nav-icons { display: none; }
       .skills-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
 
-  <!-- 1. Hero Intro -->
+  <!-- 1. Welcoming Hero Intro -->
   <header id="intro">
-    <h1>Olanihun<br />Maroof</h1>
-    <p>
-      Data Analyst &amp; Analytics Engineer skilled in BigQuery SQL, DuckDB, Python, Tableau Public, Looker Studio, Excel &amp; AI Analytics.
-      Available for international remote roles &mdash;
-      <a href="#footer">Get in Touch</a> or
-      <a href="https://www.linkedin.com/in/olanihun-maroof-b296a6317/" target="_blank" rel="noopener noreferrer">View LinkedIn</a>.
+    <div class="status-pill">
+      <span class="status-dot" aria-hidden="true"></span>
+      Open to International Remote Data &amp; BI Roles
+    </div>
+    <h1>Hi, I'm <span class="gradient-name">Olanihun Maroof</span></h1>
+    <div class="hero-role">Data Analyst &amp; Analytics Engineer &bull; Energy, Finance &amp; BI</div>
+    <p class="hero-bio">
+      I turn messy, multi-million-row datasets into clear SQL warehouses, interactive Tableau &amp; Looker Studio dashboards, and grounded AI analytics apps that help teams make faster decisions.
     </p>
-    <a href="#projects" class="scroll-down" aria-label="Scroll to projects">
-      <i class="fa-solid fa-arrow-down"></i>
-    </a>
+    <div class="hero-actions">
+      <a href="#projects" class="btn-hero-primary">
+        <i class="fa-solid fa-chart-column"></i> Explore Projects
+      </a>
+      <a href="#footer" class="btn-hero-ghost">
+        <i class="fa-solid fa-paper-plane"></i> Let's Connect
+      </a>
+    </div>
+
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <span class="stat-num">5</span>
+        <span class="stat-label">Live BI &amp; Data Projects</span>
+      </div>
+      <div class="hero-stat">
+        <span class="stat-num">7.12M+</span>
+        <span class="stat-label">Rows Audited in SQL</span>
+      </div>
+      <div class="hero-stat">
+        <span class="stat-num">34,936+</span>
+        <span class="stat-label">Power Assets Mapped</span>
+      </div>
+      <div class="hero-stat">
+        <span class="stat-num">3</span>
+        <span class="stat-label">Verified Credentials</span>
+      </div>
+    </div>
   </header>
 
   <div class="wrapper">
-    <!-- 2. Sticky Navigation Bar -->
-    <nav id="nav">
+    <!-- 2. Sticky Glass Navigation Bar -->
+    <nav id="nav" aria-label="Primary Navigation">
       <ul class="nav-links">
         <li><a href="#projects" class="active">Projects</a></li>
         <li><a href="#certifications">Certifications</a></li>
@@ -624,108 +943,180 @@
       </ul>
     </nav>
 
-    <!-- Main Editorial Content Sheet -->
+    <!-- Main Content Sheet -->
     <main id="main">
 
-      <!-- Featured Project (Top Full-Width Card) -->
-      <section id="projects" class="featured">
-        <div class="date-line">Featured Project &bull; DuckDB SQL Warehouse &amp; 3-Tab Tableau BI Suite</div>
+      <!-- Featured Project (Top Full-Width Spotlight) -->
+      <section id="projects" class="featured reveal">
+        <span class="eyebrow"><i class="fa-solid fa-star"></i> Featured Project &bull; DuckDB SQL &amp; 3-Tab Tableau Suite</span>
         <h2>
           <a href="https://public.tableau.com/views/GlobalPowerTransitionPlantAssetBISuite/01_Executive_Overview?:language=en-US&:sid=&:redirect=auth&:display_count=n&:origin=viz_share_link" target="_blank" rel="noopener noreferrer">
-            Global Power Transition &amp;<br />Plant Asset BI Suite (2000&ndash;2025)
+            Global Power Transition &amp; Plant Asset BI Suite (2000&ndash;2025)
           </a>
         </h2>
-        <p>
+        <p class="lead">
           End-to-end DuckDB SQL star schema and 3-tab interactive Tableau Public suite analyzing 26 years of global electricity generation (Ember, 2000&ndash;2025) across 209 economies alongside 34,936 physical power stations (5,706.9 GW, WRI). Surfaces a 42.5% global clean share, +30.4% YoY solar growth, and the plant-scale capacity asymmetry where renewables represent 71% of facilities but 27.2% of installed capacity.
         </p>
+        <div class="kpi-chips">
+          <span class="kpi-chip"><i class="fa-solid fa-bolt"></i> 31,984.5 TWh Modeled</span>
+          <span class="kpi-chip"><i class="fa-solid fa-leaf"></i> 42.5% Clean Share</span>
+          <span class="kpi-chip"><i class="fa-solid fa-solar-panel"></i> +30.4% YoY Solar Growth</span>
+          <span class="kpi-chip"><i class="fa-solid fa-globe"></i> 209 Markets &amp; 34,936 Plants</span>
+        </div>
         <a href="https://public.tableau.com/views/GlobalPowerTransitionPlantAssetBISuite/01_Executive_Overview?:language=en-US&:sid=&:redirect=auth&:display_count=n&:origin=viz_share_link" target="_blank" rel="noopener noreferrer" class="image-frame">
           <img src="images/01_executive_overview.png" alt="Global Power Transition & Plant Asset BI Suite — Executive Overview Dashboard" />
         </a>
         <div class="actions">
-          <a href="https://public.tableau.com/views/GlobalPowerTransitionPlantAssetBISuite/01_Executive_Overview?:language=en-US&:sid=&:redirect=auth&:display_count=n&:origin=viz_share_link" target="_blank" rel="noopener noreferrer" class="btn btn-solid">Live Dashboard</a>
-          <a href="https://github.com/Blocksane/global-power-transition-bi-suite" target="_blank" rel="noopener noreferrer" class="btn">View Code</a>
+          <a href="https://public.tableau.com/views/GlobalPowerTransitionPlantAssetBISuite/01_Executive_Overview?:language=en-US&:sid=&:redirect=auth&:display_count=n&:origin=viz_share_link" target="_blank" rel="noopener noreferrer" class="btn btn-solid">
+            <i class="fa-solid fa-arrow-up-right-from-square"></i> Explore Live Dashboard
+          </a>
+          <a href="https://github.com/Blocksane/global-power-transition-bi-suite" target="_blank" rel="noopener noreferrer" class="btn">
+            <i class="fa-brands fa-github"></i> View SQL &amp; Code
+          </a>
         </div>
       </section>
 
-      <!-- 3. Three-Column Project Grid -->
-      <section class="posts">
+      <!-- 3. Balanced 2x2 Project Grid -->
+      <section class="projects-wrap">
+        <div class="section-header reveal">
+          <h3>Selected Analytics &amp; BI Projects</h3>
+          <p>Interactive dashboards, cloud data warehouses, statistical pipelines, and AI-powered financial tools built end-to-end.</p>
+        </div>
 
-        <!-- Project 2: AI Financial Analytics App -->
-        <article>
-          <span class="meta">Python &bull; Streamlit &bull; Gemini API</span>
-          <h3>
-            <a href="https://blocksane-ai-financial-analyst.streamlit.app/" target="_blank" rel="noopener noreferrer">
-              AI-Assisted Financial<br />Analytics App
+        <div class="posts">
+
+          <!-- NEW Project: U.S. State Electricity & Clean Energy Outreach Suite -->
+          <article class="project-card reveal">
+            <div class="card-top-row">
+              <div class="tag-row">
+                <span class="tech-pill">Tableau Public</span>
+                <span class="tech-pill sky">U.S. EIA API v2</span>
+                <span class="tech-pill amber">Form 861 &amp; 860M</span>
+              </div>
+              <span class="badge-new">New</span>
+            </div>
+            <h3>
+              <a href="https://public.tableau.com/views/STATELEVELETA/01_State_Priority_Map?:language=en-US&:sid=&:redirect=auth&:display_count=n&:origin=viz_share_link" target="_blank" rel="noopener noreferrer">
+                U.S. State Electricity &amp; Clean Energy Outreach Suite
+              </a>
+            </h3>
+            <a href="https://public.tableau.com/views/STATELEVELETA/01_State_Priority_Map?:language=en-US&:sid=&:redirect=auth&:display_count=n&:origin=viz_share_link" target="_blank" rel="noopener noreferrer" class="image-frame">
+              <img src="images/us-utility-explorer.png" alt="U.S. Utility Target Explorer — Commercial Rate vs. C&I Load Matrix & Ranked Table" />
             </a>
-          </h3>
-          <a href="https://blocksane-ai-financial-analyst.streamlit.app/" target="_blank" rel="noopener noreferrer" class="image-frame">
-            <img src="images/ai-financial-app.png" alt="AI-Assisted Financial & Executive Analytics Streamlit App" />
-          </a>
-          <p>
-            Production AI analytics app converting multi-year corporate financial PDFs into structured KPI tables,
-            trend charts, and strictly grounded executive Q&amp;A with page-level <code>[Page X]</code> citations and a built-in hallucination guard.
-          </p>
-          <div class="actions">
-            <a href="https://blocksane-ai-financial-analyst.streamlit.app/" target="_blank" rel="noopener noreferrer" class="btn">Live App</a>
-            <a href="https://github.com/Blocksane/ai-financial-analyst-app" target="_blank" rel="noopener noreferrer" class="btn">View Code</a>
-          </div>
-        </article>
+            <p>
+              Three-tab interactive Tableau suite analyzing U.S. EIA retail rates (2018&ndash;2026), Form EIA-861 dynamic pricing tariffs, and 188,157 MW of planned solar &amp; battery storage pipelines. Combines a national state priority map, a single-state seasonality &amp; rate-inflation playbook, and a cross-filtered Commercial Rate vs. C&amp;I Load utility targeting matrix.
+            </p>
+            <div class="actions">
+              <a href="https://public.tableau.com/views/STATELEVELETA/01_State_Priority_Map?:language=en-US&:sid=&:redirect=auth&:display_count=n&:origin=viz_share_link" target="_blank" rel="noopener noreferrer" class="btn btn-solid">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i> Live Dashboard
+              </a>
+            </div>
+          </article>
 
-        <!-- Project 3: NYC Yellow Taxi -->
-        <article>
-          <span class="meta">DuckDB &bull; Python &bull; SciPy &bull; OLS</span>
-          <h3>
-            <a href="https://github.com/Blocksane/nyc-taxi-duckdb-analytics" target="_blank" rel="noopener noreferrer">
-              NYC Yellow Taxi Pipeline<br />(7.12M Rows)
+          <!-- Project: AI Financial Analytics App -->
+          <article class="project-card reveal">
+            <div class="card-top-row">
+              <div class="tag-row">
+                <span class="tech-pill">Python</span>
+                <span class="tech-pill sky">Streamlit</span>
+                <span class="tech-pill amber">Gemini API</span>
+              </div>
+            </div>
+            <h3>
+              <a href="https://blocksane-ai-financial-analyst.streamlit.app/" target="_blank" rel="noopener noreferrer">
+                AI-Assisted Financial Analytics App
+              </a>
+            </h3>
+            <a href="https://blocksane-ai-financial-analyst.streamlit.app/" target="_blank" rel="noopener noreferrer" class="image-frame">
+              <img src="images/ai-financial-app.png" alt="AI-Assisted Financial & Executive Analytics Streamlit App" />
             </a>
-          </h3>
-          <a href="https://github.com/Blocksane/nyc-taxi-duckdb-analytics" target="_blank" rel="noopener noreferrer" class="image-frame">
-            <img src="images/nyc-taxi-tips.png" alt="NYC Yellow Taxi Mean Credit Card Tip % by Pickup Borough" />
-          </a>
-          <p>
-            Audited 7.12M raw 2026 NYC Yellow Taxi Parquet trips in DuckDB, retaining 6.70M clean rows (94.09%) without
-            vendor bias. Modeled tipping drivers via Welch's t-test and OLS (<em>R</em><sup>2</sup> = 0.223), proving duration cuts tips by &minus;0.28 pp/min.
-          </p>
-          <div class="actions">
-            <a href="https://github.com/Blocksane/nyc-taxi-duckdb-analytics" target="_blank" rel="noopener noreferrer" class="btn">View Project</a>
-            <a href="https://colab.research.google.com/github/Blocksane/nyc-taxi-duckdb-analytics/blob/main/01_nyc_taxi_duckdb_pipeline.ipynb" target="_blank" rel="noopener noreferrer" class="btn">Open Colab</a>
-          </div>
-        </article>
+            <p>
+              Production AI analytics app converting multi-year corporate financial PDFs into structured KPI tables, trend charts, and strictly grounded executive Q&amp;A with page-level <code>[Page X]</code> citations and a built-in hallucination guard.
+            </p>
+            <div class="actions">
+              <a href="https://blocksane-ai-financial-analyst.streamlit.app/" target="_blank" rel="noopener noreferrer" class="btn btn-solid">
+                <i class="fa-solid fa-rocket"></i> Live App
+              </a>
+              <a href="https://github.com/Blocksane/ai-financial-analyst-app" target="_blank" rel="noopener noreferrer" class="btn">
+                <i class="fa-brands fa-github"></i> View Code
+              </a>
+            </div>
+          </article>
 
-        <!-- Project 4: Olist BigQuery + Looker Studio -->
-        <article>
-          <span class="meta">BigQuery &bull; SQL &bull; Looker Studio</span>
-          <h3>
-            <a href="https://datastudio.google.com/reporting/ca36c84d-1afd-4d8f-924b-013b882410d6/page/Ri1FG" target="_blank" rel="noopener noreferrer">
-              Olist E-Commerce<br />Warehouse &amp; BI
+          <!-- Project: NYC Yellow Taxi -->
+          <article class="project-card reveal">
+            <div class="card-top-row">
+              <div class="tag-row">
+                <span class="tech-pill">DuckDB</span>
+                <span class="tech-pill sky">Python &amp; SciPy</span>
+                <span class="tech-pill amber">OLS Regression</span>
+              </div>
+            </div>
+            <h3>
+              <a href="https://github.com/Blocksane/nyc-taxi-duckdb-analytics" target="_blank" rel="noopener noreferrer">
+                NYC Yellow Taxi Pipeline (7.12M Rows)
+              </a>
+            </h3>
+            <a href="https://github.com/Blocksane/nyc-taxi-duckdb-analytics" target="_blank" rel="noopener noreferrer" class="image-frame">
+              <img src="images/nyc-taxi-tips.png" alt="NYC Yellow Taxi Mean Credit Card Tip % by Pickup Borough" />
             </a>
-          </h3>
-          <a href="https://datastudio.google.com/reporting/ca36c84d-1afd-4d8f-924b-013b882410d6/page/Ri1FG" target="_blank" rel="noopener noreferrer" class="image-frame">
-            <img src="images/olist-dashboard.png" alt="Olist E-Commerce Looker Studio Executive Dashboard" />
-          </a>
-          <p>
-            Modeled 7 relational tables covering 100,000 Brazilian marketplace orders in Google BigQuery, resolving
-            multi-item and installment payment fan-out joins with SQL views and an interactive Looker Studio dashboard diagnosing 1-star review spikes.
-          </p>
-          <div class="actions">
-            <a href="https://datastudio.google.com/reporting/ca36c84d-1afd-4d8f-924b-013b882410d6/page/Ri1FG" target="_blank" rel="noopener noreferrer" class="btn">Dashboard</a>
-            <a href="https://github.com/Blocksane/olist-ecommerce-analytics-bigquery" target="_blank" rel="noopener noreferrer" class="btn">View Code</a>
-          </div>
-        </article>
+            <p>
+              Audited 7.12M raw 2026 NYC Yellow Taxi Parquet trips in DuckDB, retaining 6.70M clean rows (94.09%) without vendor bias. Modeled tipping drivers via Welch's t-test and OLS (<em>R</em><sup>2</sup> = 0.223), proving duration cuts tips by &minus;0.28 pp/min.
+            </p>
+            <div class="actions">
+              <a href="https://github.com/Blocksane/nyc-taxi-duckdb-analytics" target="_blank" rel="noopener noreferrer" class="btn btn-solid">
+                <i class="fa-brands fa-github"></i> View Project
+              </a>
+              <a href="https://colab.research.google.com/github/Blocksane/nyc-taxi-duckdb-analytics/blob/main/01_nyc_taxi_duckdb_pipeline.ipynb" target="_blank" rel="noopener noreferrer" class="btn">
+                <i class="fa-solid fa-code"></i> Open Colab
+              </a>
+            </div>
+          </article>
 
+          <!-- Project: Olist BigQuery + Looker Studio -->
+          <article class="project-card reveal">
+            <div class="card-top-row">
+              <div class="tag-row">
+                <span class="tech-pill">Google BigQuery</span>
+                <span class="tech-pill sky">SQL Views</span>
+                <span class="tech-pill amber">Looker Studio</span>
+              </div>
+            </div>
+            <h3>
+              <a href="https://datastudio.google.com/reporting/ca36c84d-1afd-4d8f-924b-013b882410d6/page/Ri1FG" target="_blank" rel="noopener noreferrer">
+                Olist E-Commerce Warehouse &amp; BI
+              </a>
+            </h3>
+            <a href="https://datastudio.google.com/reporting/ca36c84d-1afd-4d8f-924b-013b882410d6/page/Ri1FG" target="_blank" rel="noopener noreferrer" class="image-frame">
+              <img src="images/olist-dashboard.png" alt="Olist E-Commerce Looker Studio Executive Dashboard" />
+            </a>
+            <p>
+              Modeled 7 relational tables covering 100,000 Brazilian marketplace orders in Google BigQuery, resolving multi-item and installment payment fan-out joins with SQL views and an interactive Looker Studio dashboard diagnosing 1-star review spikes.
+            </p>
+            <div class="actions">
+              <a href="https://datastudio.google.com/reporting/ca36c84d-1afd-4d8f-924b-013b882410d6/page/Ri1FG" target="_blank" rel="noopener noreferrer" class="btn btn-solid">
+                <i class="fa-solid fa-chart-pie"></i> Dashboard
+              </a>
+              <a href="https://github.com/Blocksane/olist-ecommerce-analytics-bigquery" target="_blank" rel="noopener noreferrer" class="btn">
+                <i class="fa-brands fa-github"></i> View Code
+              </a>
+            </div>
+          </article>
+
+        </div>
       </section>
 
-      <!-- Certifications & Credentials -->
+      <!-- 4. Certifications & Credentials -->
       <section id="certifications" class="certs-section">
-        <h3 class="section-heading">Certifications &amp; Credentials</h3>
-        <p class="certs-intro">
-          Verified coursework and hands-on training across SQL, Tableau, Excel visualisations, and business analytics.
-        </p>
+        <div class="section-header reveal">
+          <h3>Certifications &amp; Credentials</h3>
+          <p>Verified coursework and hands-on training across SQL, Tableau, Excel visualisations, and business analytics.</p>
+        </div>
 
         <div class="certs-grid">
 
-          <!-- Cert 1: Cisco Data Analytics Essentials -->
-          <article class="cert-card">
+          <!-- Cert 1: Cisco -->
+          <article class="cert-card reveal">
             <div class="cert-badge-wrap">
               <img src="certificates/data-analytics-essentials.png" alt="Cisco Networking Academy Verified Data Analytics Essentials Badge" />
             </div>
@@ -741,8 +1132,8 @@
             </div>
           </article>
 
-          <!-- Cert 2: Simplilearn Fundamentals of Business Analytics -->
-          <article class="cert-card">
+          <!-- Cert 2: Simplilearn -->
+          <article class="cert-card reveal">
             <div class="cert-badge-wrap">
               <div class="cert-emblem emblem-simplilearn" aria-hidden="true">
                 <i class="fa-solid fa-chart-line"></i>
@@ -759,8 +1150,8 @@
             </div>
           </article>
 
-          <!-- Cert 3: The Open University (OpenLearn) -->
-          <article class="cert-card">
+          <!-- Cert 3: OpenLearn -->
+          <article class="cert-card reveal">
             <div class="cert-badge-wrap">
               <div class="cert-emblem emblem-openlearn" aria-hidden="true">
                 <i class="fa-solid fa-table-columns"></i>
@@ -780,39 +1171,76 @@
         </div>
       </section>
 
-      <!-- Core Tech Stack -->
+      <!-- 5. Core Technical Stack -->
       <section id="skills" class="skills-section">
-        <h3>Core Technical Stack</h3>
+        <div class="section-header reveal">
+          <h3>Core Technical Stack</h3>
+          <p>Modern analytics tooling used across cloud warehousing, statistical modeling, executive BI, and AI workflows.</p>
+        </div>
+
         <div class="skills-grid">
-          <div class="skill-item">
+          <div class="skill-item reveal">
+            <div class="skill-icon icon-teal"><i class="fa-solid fa-database"></i></div>
             <h4>SQL &amp; Warehousing</h4>
-            <p>Google BigQuery, DuckDB, PostgreSQL, Star Schema Modeling, CTEs, Window Functions, Audits</p>
+            <div class="skill-pills">
+              <span class="skill-pill">BigQuery</span>
+              <span class="skill-pill">DuckDB</span>
+              <span class="skill-pill">PostgreSQL</span>
+              <span class="skill-pill">Star Schema</span>
+              <span class="skill-pill">Window Functions</span>
+              <span class="skill-pill">Data Audits</span>
+            </div>
           </div>
-          <div class="skill-item">
+
+          <div class="skill-item reveal">
+            <div class="skill-icon icon-sky"><i class="fa-brands fa-python"></i></div>
             <h4>Python &amp; Statistics</h4>
-            <p>Pandas, NumPy, SciPy (Hypothesis Testing), Statsmodels (OLS), Parquet / ZSTD ETL</p>
+            <div class="skill-pills">
+              <span class="skill-pill">Pandas</span>
+              <span class="skill-pill">NumPy</span>
+              <span class="skill-pill">SciPy</span>
+              <span class="skill-pill">Statsmodels OLS</span>
+              <span class="skill-pill">Parquet / ZSTD</span>
+            </div>
           </div>
-          <div class="skill-item">
+
+          <div class="skill-item reveal">
+            <div class="skill-icon icon-amber"><i class="fa-solid fa-chart-area"></i></div>
             <h4>BI &amp; Visualization</h4>
-            <p>Tableau Public, Looker Studio, Microsoft Excel, Matplotlib, Seaborn, Executive KPI Design</p>
+            <div class="skill-pills">
+              <span class="skill-pill">Tableau Public</span>
+              <span class="skill-pill">Looker Studio</span>
+              <span class="skill-pill">MS Excel</span>
+              <span class="skill-pill">Matplotlib</span>
+              <span class="skill-pill">KPI Design</span>
+            </div>
           </div>
-          <div class="skill-item">
+
+          <div class="skill-item reveal">
+            <div class="skill-icon icon-indigo"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
             <h4>AI Analytics</h4>
-            <p>Google Gemini API, Streamlit, Structured JSON Extraction, Citation-Grounded Q&amp;A</p>
+            <div class="skill-pills">
+              <span class="skill-pill">Gemini API</span>
+              <span class="skill-pill">Streamlit</span>
+              <span class="skill-pill">Structured JSON</span>
+              <span class="skill-pill">Grounded Q&amp;A</span>
+            </div>
           </div>
         </div>
       </section>
 
-      <!-- 4. Split Contact Footer -->
+      <!-- 6. Split Contact Footer -->
       <footer id="footer">
         <div class="footer-left">
-          <h3>Let's Work Together</h3>
+          <h3>Let's Build Something Impactful</h3>
           <p>
             Open to remote Data Analyst, BI Analyst, and Analytics Engineer opportunities worldwide.
-            Reach out directly for collaborations, interviews, or technical walk-throughs of any project above.
+            Reach out directly for interviews, collaborations, or a live walk-through of any project above.
           </p>
           <div class="actions">
-            <a href="mailto:olanihunmaroof@gmail.com" class="btn btn-solid">Send Email</a>
+            <a href="mailto:olanihunmaroof@gmail.com" class="btn-hero-primary">
+              <i class="fa-solid fa-envelope"></i> Send Me an Email
+            </a>
           </div>
         </div>
         <div class="footer-right">
@@ -825,7 +1253,7 @@
             <a href="mailto:olanihunmaroof@gmail.com">olanihunmaroof@gmail.com</a>
           </div>
           <div class="contact-row">
-            <span class="label">Social</span>
+            <span class="label">Connect</span>
             <div class="social-circles">
               <a href="https://www.linkedin.com/in/olanihun-maroof-b296a6317/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
               <a href="https://github.com/Blocksane" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
@@ -837,8 +1265,40 @@
 
     </main>
 
-    <div class="copyright">&copy; 2026 Olanihun Maroof &bull; Data Analytics Portfolio</div>
+    <div class="copyright">&copy; 2027 Olanihun Maroof &bull; Data Analytics &amp; BI Portfolio</div>
   </div>
+
+  <!-- Lightweight scroll reveal + active nav highlight -->
+  <script>
+    const revealEls = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      const revealObserver = new IntersectionObserver((entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      revealEls.forEach((el) => revealObserver.observe(el));
+
+      const sections = document.querySelectorAll('#projects, #certifications, #skills, #footer');
+      const navLinks = document.querySelectorAll('.nav-links a');
+      const navObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const id = entry.target.getAttribute('id');
+            navLinks.forEach((link) => {
+              link.classList.toggle('active', link.getAttribute('href') === '#' + id);
+            });
+          }
+        });
+      }, { rootMargin: '-35% 0px -55% 0px' });
+      sections.forEach((sec) => navObserver.observe(sec));
+    } else {
+      revealEls.forEach((el) => el.classList.add('visible'));
+    }
+  </script>
 
 </body>
 </html>
