@@ -3,579 +3,719 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Olanihun Maroof | Data Analyst &amp; BI Portfolio</title>
+  <title>Olanihun Maroof — Data Analyst &amp; BI Developer</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
   <style>
     :root {
-      --ink: #0f172a;
-      --ink-soft: #334155;
-      --muted: #64748b;
-      --surface: #ffffff;
-      --surface-alt: #f8fafc;
-      --surface-tint: #f0fdfa;
-      --line: #e2e8f0;
-      --line-soft: #f1f5f9;
-      --primary: #0d9488;
-      --primary-dark: #0f766e;
-      --sky: #0ea5e9;
-      --amber: #f59e0b;
-      --dark-bg: #0b1324;
-      --radius-lg: 22px;
-      --radius-md: 14px;
-      --radius-sm: 10px;
-      --shadow-sheet: 0 28px 70px -15px rgba(2, 6, 23, 0.45);
-      --shadow-card: 0 10px 30px -10px rgba(15, 23, 42, 0.08);
-      --shadow-card-hover: 0 20px 42px -12px rgba(13, 148, 136, 0.18);
+      --bg-base: #07080b;
+      --bg-elevated: #0e1015;
+      --surface-card: rgba(22, 24, 30, 0.72);
+      --surface-card-solid: #14161c;
+      --glass-nav: rgba(24, 26, 32, 0.62);
+      --glass-control: rgba(255, 255, 255, 0.06);
+      --glass-control-hover: rgba(255, 255, 255, 0.12);
+      --border-subtle: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.18);
+      --specular-top: rgba(255, 255, 255, 0.24);
+      --text-primary: #f5f5f7;
+      --text-secondary: #a1a1aa;
+      --text-muted: #71717a;
+      --accent-teal: #5eead4;
+      --accent-sky: #7dd3fc;
+      --accent-amber: #fcd34d;
+      --status-green: #34d399;
+      --radius-outer: 24px;
+      --radius-inner: 16px;
+      --radius-pill: 999px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Segoe UI", sans-serif;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      color-scheme: dark;
+    }
 
     body {
-      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      font-size: 15.5px;
-      line-height: 1.75;
-      color: var(--ink);
-      background-color: var(--dark-bg);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--text-primary);
+      background-color: var(--bg-base);
       background-image:
-        radial-gradient(circle at 12% 14%, rgba(20, 184, 166, 0.24), transparent 38%),
-        radial-gradient(circle at 86% 10%, rgba(14, 165, 233, 0.22), transparent 40%),
-        radial-gradient(circle at 52% 48%, rgba(245, 158, 11, 0.08), transparent 42%),
-        linear-gradient(180deg, #0b1324 0%, #0f1b33 50%, #0b1324 100%);
+        radial-gradient(ellipse 75% 45% at 50% -8%, rgba(255, 255, 255, 0.10) 0%, rgba(160, 175, 195, 0.04) 45%, transparent 72%),
+        radial-gradient(circle at 14% 28%, rgba(148, 163, 184, 0.07), transparent 42%),
+        radial-gradient(circle at 86% 24%, rgba(94, 234, 212, 0.05), transparent 38%),
+        radial-gradient(circle at 50% 85%, rgba(255, 255, 255, 0.04), transparent 50%),
+        linear-gradient(180deg, #0a0c10 0%, #07080b 55%, #0a0b0f 100%);
       background-attachment: fixed;
       -webkit-font-smoothing: antialiased;
-    }
-
-    h1, h2, h3, h4, .btn, .nav-links a, .eyebrow, .stat-num {
-      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
     }
 
     a {
       color: inherit;
-      transition: all 0.22s ease;
+      text-decoration: none;
+      transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
     }
 
-    /* --- 1. Welcoming Hero Intro --- */
-    #intro {
-      position: relative;
-      min-height: 82vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      color: #ffffff;
-      padding: 4.5rem 1.5rem 3.5rem;
-      max-width: 920px;
+    .container {
+      max-width: 1160px;
       margin: 0 auto;
+      padding: 0 1.5rem;
     }
 
-    .status-pill {
+    /* ============================================================
+       1. FLOATING LIQUID GLASS NAVIGATION PILL
+       ============================================================ */
+    .nav-shell {
+      position: sticky;
+      top: 18px;
+      z-index: 100;
+      display: flex;
+      justify-content: center;
+      padding: 0 1rem;
+      margin-top: 18px;
+    }
+
+    .liquid-nav {
+      width: 100%;
+      max-width: 1040px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.48rem 0.55rem 0.48rem 0.65rem;
+      border-radius: var(--radius-pill);
+      background: var(--glass-nav);
+      backdrop-filter: blur(22px) saturate(185%);
+      -webkit-backdrop-filter: blur(22px) saturate(185%);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      box-shadow:
+        inset 0 1px 0 0 var(--specular-top),
+        inset 0 -1px 0 0 rgba(255, 255, 255, 0.04),
+        0 18px 40px -12px rgba(0, 0, 0, 0.72);
+    }
+
+    .brand {
       display: inline-flex;
       align-items: center;
-      gap: 0.6rem;
-      padding: 0.45rem 1.05rem;
-      border-radius: 999px;
-      background: rgba(20, 184, 166, 0.14);
-      border: 1px solid rgba(45, 212, 191, 0.35);
-      color: #99f6e4;
-      font-size: 0.82rem;
+      gap: 0.65rem;
+      font-size: 0.9rem;
       font-weight: 600;
-      letter-spacing: 0.02em;
-      margin-bottom: 1.5rem;
-      backdrop-filter: blur(8px);
+      letter-spacing: -0.015em;
+      color: var(--text-primary);
+      padding-left: 0.2rem;
+    }
+
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.04));
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      list-style: none;
+      gap: 0.25rem;
+    }
+
+    .nav-links a {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      padding: 0.44rem 0.95rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .nav-links a:hover {
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.07);
+    }
+
+    .nav-links a.active {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.11);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.36rem 0.8rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.74rem;
+      font-weight: 500;
+      color: #a7f3d0;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(52, 211, 153, 0.28);
     }
 
     .status-dot {
-      width: 9px;
-      height: 9px;
+      width: 6px;
+      height: 6px;
       border-radius: 50%;
-      background: #2dd4bf;
-      box-shadow: 0 0 0 0 rgba(45, 212, 191, 0.7);
-      animation: pulse 2s infinite;
+      background: var(--status-green);
+      box-shadow: 0 0 8px rgba(52, 211, 153, 0.9);
+      animation: pulse-dot 2.4s ease-in-out infinite;
     }
 
-    @keyframes pulse {
-      0% { box-shadow: 0 0 0 0 rgba(45, 212, 191, 0.7); }
-      70% { box-shadow: 0 0 0 9px rgba(45, 212, 191, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(45, 212, 191, 0); }
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
     }
 
-    #intro h1 {
-      font-size: clamp(2.6rem, 6vw, 4.4rem);
-      font-weight: 800;
-      line-height: 1.08;
-      letter-spacing: -0.03em;
-      margin-bottom: 1rem;
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.42rem 0.95rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.10);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.26);
     }
 
-    .gradient-name {
-      background: linear-gradient(120deg, #ffffff 15%, #5eead4 62%, #38bdf8 100%);
+    .nav-cta:hover {
+      background: rgba(255, 255, 255, 0.18);
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+
+    /* ============================================================
+       2. HERO SECTION
+       ============================================================ */
+    #hero {
+      padding: 5.5rem 0 4.25rem;
+      text-align: center;
+    }
+
+    .role-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.36rem 0.95rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #d4d4d8;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      margin-bottom: 1.35rem;
+    }
+
+    .role-pill .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent-teal);
+    }
+
+    #hero h1 {
+      font-size: clamp(2.85rem, 6.4vw, 4.75rem);
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 1.04;
+      background: linear-gradient(180deg, #ffffff 30%, #cbd5e1 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
+      margin-bottom: 0.7rem;
     }
 
-    .hero-role {
-      font-size: clamp(1.05rem, 2.2vw, 1.32rem);
+    .hero-subtitle {
+      font-size: clamp(1.15rem, 2.2vw, 1.48rem);
       font-weight: 500;
-      color: #e2e8f0;
+      letter-spacing: -0.02em;
+      color: #b4c2d4;
       margin-bottom: 1rem;
     }
 
-    #intro p.hero-bio {
-      font-size: 1.02rem;
-      color: #cbd5e1;
-      max-width: 680px;
-      margin-bottom: 2rem;
+    .hero-desc {
+      max-width: 600px;
+      margin: 0 auto 2.1rem;
+      font-size: 0.98rem;
+      color: var(--text-secondary);
+      line-height: 1.7;
     }
 
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 0.9rem;
-      margin-bottom: 2.75rem;
-    }
-
-    .btn-hero-primary {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.55rem;
-      padding: 0.9rem 1.75rem;
-      border-radius: 999px;
-      background: linear-gradient(135deg, #14b8a6 0%, #0ea5e9 100%);
-      color: #ffffff;
-      font-weight: 700;
-      font-size: 0.9rem;
-      text-decoration: none;
-      box-shadow: 0 12px 28px -8px rgba(20, 184, 166, 0.55);
-    }
-
-    .btn-hero-primary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 18px 34px -8px rgba(14, 165, 233, 0.65);
-    }
-
-    .btn-hero-ghost {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.55rem;
-      padding: 0.9rem 1.65rem;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      color: #ffffff;
-      font-weight: 600;
-      font-size: 0.9rem;
-      text-decoration: none;
-      backdrop-filter: blur(8px);
-    }
-
-    .btn-hero-ghost:hover {
-      background: rgba(255, 255, 255, 0.16);
-      border-color: #5eead4;
-      color: #99f6e4;
-      transform: translateY(-2px);
-    }
-
-    /* Quick Impact Stats Bar */
-    .hero-stats {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(130px, 1fr));
       gap: 0.85rem;
+      margin-bottom: 3.1rem;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.78rem 1.55rem;
+      border-radius: var(--radius-pill);
+      background: #f5f5f7;
+      color: #090a0d;
+      font-size: 0.86rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      box-shadow:
+        inset 0 1px 0 #ffffff,
+        0 10px 28px -8px rgba(255, 255, 255, 0.35);
+    }
+
+    .btn-primary:hover {
+      background: #ffffff;
+      transform: translateY(-2px);
+      box-shadow:
+        inset 0 1px 0 #ffffff,
+        0 14px 32px -8px rgba(255, 255, 255, 0.45);
+    }
+
+    .btn-glass {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.78rem 1.5rem;
+      border-radius: var(--radius-pill);
+      background: var(--glass-control);
+      backdrop-filter: blur(16px) saturate(160%);
+      -webkit-backdrop-filter: blur(16px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+      color: var(--text-primary);
+      font-size: 0.86rem;
+      font-weight: 500;
+    }
+
+    .btn-glass:hover {
+      background: var(--glass-control-hover);
+      border-color: rgba(255, 255, 255, 0.26);
+      transform: translateY(-2px);
+    }
+
+    /* Clean Monochrome Stats Strip */
+    .metrics-bar {
+      display: inline-grid;
+      grid-template-columns: repeat(4, minmax(135px, 1fr));
+      align-items: center;
+      max-width: 720px;
       width: 100%;
-      max-width: 780px;
+      padding: 1.05rem 0.5rem;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(255, 255, 255, 0.07);
     }
 
-    .hero-stat {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: var(--radius-md);
-      padding: 1rem 0.9rem;
-      backdrop-filter: blur(10px);
+    .metric-cell {
+      padding: 0.25rem 1rem;
+      border-right: 1px solid rgba(255, 255, 255, 0.08);
     }
 
-    .stat-num {
+    .metric-cell:last-child {
+      border-right: none;
+    }
+
+    .metric-value {
       display: block;
-      font-size: 1.35rem;
-      font-weight: 800;
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
       color: #ffffff;
       line-height: 1.2;
     }
 
-    .stat-label {
+    .metric-label {
       display: block;
-      font-size: 0.76rem;
-      color: #94a3b8;
-      margin-top: 0.2rem;
-    }
-
-    /* --- Wrapper for Nav + Main Sheet + Footer --- */
-    .wrapper {
-      max-width: 1140px;
-      margin: 0 auto;
-      padding: 0 1.25rem 4rem;
-    }
-
-    /* --- 2. Sticky Glass Navigation Bar --- */
-    #nav {
-      position: sticky;
-      top: 12px;
-      z-index: 60;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: rgba(15, 23, 42, 0.86);
-      backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 16px;
-      height: 62px;
-      padding: 0 1.15rem 0 0.75rem;
-      margin-bottom: 1.25rem;
-      box-shadow: 0 14px 32px -12px rgba(2, 6, 23, 0.55);
-    }
-
-    .nav-links {
-      display: flex;
-      list-style: none;
-      gap: 0.35rem;
-      align-items: center;
-    }
-
-    .nav-links a {
-      display: inline-flex;
-      align-items: center;
-      padding: 0.52rem 1.05rem;
-      border-radius: 10px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: #cbd5e1;
-      text-decoration: none;
-    }
-
-    .nav-links a:hover {
-      color: #ffffff;
-      background: rgba(255, 255, 255, 0.08);
-    }
-
-    .nav-links a.active {
-      background: linear-gradient(135deg, #14b8a6 0%, #0ea5e9 100%);
-      color: #ffffff;
-      box-shadow: 0 6px 16px -6px rgba(20, 184, 166, 0.6);
-    }
-
-    .nav-icons {
-      display: flex;
-      list-style: none;
-      gap: 0.55rem;
-    }
-
-    .nav-icons a {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      color: #cbd5e1;
-      background: rgba(255, 255, 255, 0.06);
-      font-size: 0.95rem;
-      text-decoration: none;
-    }
-
-    .nav-icons a:hover {
-      color: #ffffff;
-      background: rgba(20, 184, 166, 0.28);
-      transform: translateY(-1px);
-    }
-
-    /* --- Main White Content Sheet --- */
-    #main {
-      background: var(--surface);
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      box-shadow: var(--shadow-sheet);
-    }
-
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      font-size: 0.74rem;
-      font-weight: 700;
+      font-size: 0.67rem;
+      font-weight: 500;
       text-transform: uppercase;
-      letter-spacing: 0.09em;
-      color: var(--primary-dark);
-      background: var(--surface-tint);
-      border: 1px solid #ccfbf1;
-      padding: 0.35rem 0.9rem;
-      border-radius: 999px;
-      margin-bottom: 1.15rem;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-top: 0.22rem;
     }
 
-    /* --- Featured Project (Top Spotlight) --- */
-    .featured {
-      padding: 4rem 4rem 3.5rem;
-      text-align: center;
-      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
-      border-bottom: 1px solid var(--line);
+    /* ============================================================
+       3. SECTION HEADINGS & LIQUID GLASS CARDS
+       ============================================================ */
+    section.block {
+      padding: 2.75rem 0 3.25rem;
     }
 
-    .featured h2 {
-      font-size: clamp(1.85rem, 3.4vw, 2.65rem);
-      font-weight: 800;
-      letter-spacing: -0.025em;
-      line-height: 1.16;
-      max-width: 820px;
-      margin: 0 auto 1rem;
-      color: var(--ink);
-    }
-
-    .featured h2 a { text-decoration: none; }
-    .featured h2 a:hover { color: var(--primary); }
-
-    .featured p.lead {
-      max-width: 740px;
-      margin: 0 auto 1.45rem;
-      color: var(--ink-soft);
-      font-size: 0.98rem;
-    }
-
-    .kpi-chips {
+    .section-head {
       display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.75rem;
       flex-wrap: wrap;
-      justify-content: center;
-      gap: 0.6rem;
-      margin-bottom: 2rem;
     }
 
-    .kpi-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      font-size: 0.8rem;
+    .section-kicker {
+      display: block;
+      font-size: 0.72rem;
       font-weight: 600;
-      color: var(--ink-soft);
-      background: #ffffff;
-      border: 1px solid var(--line);
-      padding: 0.35rem 0.8rem;
-      border-radius: 999px;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #94a3b8;
+      margin-bottom: 0.35rem;
     }
 
-    .kpi-chip i { color: var(--primary); font-size: 0.78rem; }
-
-    .image-frame {
-      display: block;
-      overflow: hidden;
-      border-radius: var(--radius-md);
-      background: #0f172a;
-      border: 1px solid var(--line);
-      box-shadow: 0 14px 34px -14px rgba(15, 23, 42, 0.22);
-      margin-bottom: 1.85rem;
+    .section-title {
+      font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      color: var(--text-primary);
     }
 
-    .image-frame img {
-      display: block;
-      width: 100%;
-      height: auto;
-      aspect-ratio: 16 / 9;
-      object-fit: cover;
-      object-position: top;
-      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    .section-sub {
+      font-size: 0.9rem;
+      color: var(--text-muted);
     }
 
-    .image-frame:hover img {
-      transform: scale(1.03);
-    }
-
-    .actions {
+    /* Smoked Titanium Glass Card */
+    .glass-card {
+      position: relative;
       display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 0.75rem;
+      flex-direction: column;
+      border-radius: var(--radius-outer);
+      background: linear-gradient(180deg, rgba(28, 31, 39, 0.78) 0%, rgba(17, 19, 24, 0.88) 100%);
+      backdrop-filter: blur(18px) saturate(150%);
+      -webkit-backdrop-filter: blur(18px) saturate(150%);
+      border: 1px solid var(--border-subtle);
+      box-shadow:
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.16),
+        0 20px 44px -20px rgba(0, 0, 0, 0.82);
+      overflow: hidden;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease;
     }
 
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      padding: 0.76rem 1.4rem;
-      border-radius: 10px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      text-decoration: none;
-      border: 1.5px solid var(--line);
-      color: var(--ink);
-      background: #ffffff;
-      cursor: pointer;
+    /* Subtle dynamic specular light tracking cursor */
+    .glass-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      background: radial-gradient(
+        480px circle at var(--mx, 50%) var(--my, 0%),
+        rgba(255, 255, 255, 0.085),
+        transparent 58%
+      );
     }
 
-    .btn:hover {
-      border-color: var(--primary);
-      color: var(--primary-dark);
-      background: var(--surface-tint);
-      transform: translateY(-1px);
+    .glass-card:hover::before {
+      opacity: 1;
     }
 
-    .btn-solid {
-      background: linear-gradient(135deg, #0d9488 0%, #0284c7 100%);
-      border-color: transparent;
-      color: #ffffff;
-      box-shadow: 0 8px 20px -8px rgba(13, 148, 136, 0.55);
+    .glass-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(255, 255, 255, 0.20);
+      box-shadow:
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.26),
+        0 28px 54px -18px rgba(0, 0, 0, 0.9);
     }
 
-    .btn-solid:hover {
-      background: linear-gradient(135deg, #0f766e 0%, #0369a1 100%);
-      border-color: transparent;
-      color: #ffffff;
-      box-shadow: 0 12px 24px -8px rgba(2, 132, 199, 0.55);
-    }
-
-    /* --- 3. Balanced 2x2 Project Grid --- */
-    .projects-wrap {
-      padding: 3.5rem 3.25rem;
-      background: var(--surface);
-      border-bottom: 1px solid var(--line);
-    }
-
-    .section-header {
-      text-align: center;
-      margin-bottom: 2.5rem;
-    }
-
-    .section-header h3 {
-      font-size: 1.65rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      color: var(--ink);
-      margin-bottom: 0.45rem;
-    }
-
-    .section-header p {
-      color: var(--muted);
-      font-size: 0.94rem;
-      max-width: 620px;
-      margin: 0 auto;
-    }
-
-    .posts {
+    /* 2-Column Featured Energy Grid (matches mockup) */
+    .featured-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 1.85rem;
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    /* 3-Column Supporting Projects Grid (zero orphan cards) */
+    .secondary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
     }
 
     .project-card {
-      background: #ffffff;
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      padding: 1.75rem;
-      display: flex;
-      flex-direction: column;
-      box-shadow: var(--shadow-card);
-      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+      padding: 1.5rem;
     }
 
-    .project-card:hover {
-      transform: translateY(-5px);
-      border-color: #99f6e4;
-      box-shadow: var(--shadow-card-hover);
-    }
-
-    .card-top-row {
+    .card-meta-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.5rem;
-      margin-bottom: 0.85rem;
+      gap: 0.6rem;
       flex-wrap: wrap;
+      margin-bottom: 0.55rem;
     }
 
-    .tag-row {
+    .card-domain {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .tag-group {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.4rem;
+      gap: 0.35rem;
     }
 
-    .tech-pill {
-      font-size: 0.72rem;
+    .tag {
+      font-size: 0.64rem;
       font-weight: 600;
-      color: #0f766e;
-      background: #f0fdfa;
-      border: 1px solid #ccfbf1;
-      padding: 0.22rem 0.62rem;
-      border-radius: 999px;
-    }
-
-    .tech-pill.sky {
-      color: #0369a1;
-      background: #f0f9ff;
-      border-color: #bae6fd;
-    }
-
-    .tech-pill.amber {
-      color: #b45309;
-      background: #fffbeb;
-      border-color: #fde68a;
-    }
-
-    .badge-new {
-      font-size: 0.68rem;
-      font-weight: 700;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: #ffffff;
-      background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);
-      padding: 0.22rem 0.6rem;
-      border-radius: 999px;
+      padding: 0.22rem 0.58rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.05);
+      color: #d4d4d8;
     }
 
-    .project-card h3 {
+    .tag-teal {
+      color: #99f6e4;
+      background: rgba(20, 184, 166, 0.12);
+      border-color: rgba(45, 212, 191, 0.26);
+    }
+
+    .tag-sky {
+      color: #bae6fd;
+      background: rgba(14, 165, 233, 0.12);
+      border-color: rgba(56, 189, 248, 0.26);
+    }
+
+    .tag-amber {
+      color: #fde68a;
+      background: rgba(245, 158, 11, 0.12);
+      border-color: rgba(251, 191, 36, 0.26);
+    }
+
+    .project-title {
       font-size: 1.24rem;
-      font-weight: 800;
-      letter-spacing: -0.015em;
-      line-height: 1.3;
-      margin-bottom: 1.1rem;
-      color: var(--ink);
+      font-weight: 600;
+      letter-spacing: -0.022em;
+      line-height: 1.28;
+      color: #ffffff;
+      margin-bottom: 1.05rem;
     }
 
-    .project-card h3 a { text-decoration: none; }
-    .project-card h3 a:hover { color: var(--primary); }
+    .secondary-grid .project-title {
+      font-size: 1.08rem;
+    }
 
-    .project-card .image-frame {
+    .project-title a:hover {
+      color: var(--accent-teal);
+    }
+
+    /* Full-color crisp dashboard preview frame (concentric radius) */
+    .preview-frame {
+      display: block;
+      position: relative;
+      border-radius: var(--radius-inner);
+      overflow: hidden;
+      background: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 12px 28px -12px rgba(0, 0, 0, 0.75);
+      margin-bottom: 1.15rem;
+    }
+
+    .preview-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      object-position: top center;
+      filter: none; /* Strictly full original color */
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .preview-frame:hover img {
+      transform: scale(1.03);
+    }
+
+    .card-kpi-line {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: #d4d4d8;
+      margin-bottom: 0.45rem;
+    }
+
+    .card-desc {
+      font-size: 0.87rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
       margin-bottom: 1.25rem;
-      border-radius: 12px;
-      box-shadow: 0 8px 20px -12px rgba(15, 23, 42, 0.25);
-    }
-
-    .project-card p {
-      color: var(--ink-soft);
-      font-size: 0.9rem;
-      line-height: 1.72;
-      margin-bottom: 1.45rem;
       flex-grow: 1;
     }
 
-    .project-card .actions {
-      justify-content: flex-start;
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-top: auto;
     }
 
-    .project-card .btn {
-      padding: 0.66rem 1.15rem;
+    .btn-card {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.42rem;
+      padding: 0.52rem 1rem;
+      border-radius: var(--radius-pill);
       font-size: 0.78rem;
+      font-weight: 600;
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
     }
 
-    /* --- 4. Certifications & Credentials --- */
-    .certs-section {
-      padding: 3.75rem 3.25rem;
-      background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
-      border-bottom: 1px solid var(--line);
+    .btn-card:hover {
+      background: rgba(255, 255, 255, 0.18);
+      border-color: rgba(255, 255, 255, 0.3);
     }
 
+    .btn-card-ghost {
+      background: transparent;
+      color: var(--text-secondary);
+      border-color: rgba(255, 255, 255, 0.11);
+      box-shadow: none;
+    }
+
+    .btn-card-ghost:hover {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.07);
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+
+    /* ============================================================
+       4. APPLE-STYLE LIQUID GLASS STACK DOCK
+       ============================================================ */
+    .stack-dock {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+      padding: 1.1rem 1.5rem;
+      border-radius: 22px;
+      background: rgba(24, 27, 34, 0.72);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.2),
+        0 18px 36px -18px rgba(0, 0, 0, 0.8);
+      margin-bottom: 1.5rem;
+    }
+
+    .dock-label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: #ffffff;
+      white-space: nowrap;
+    }
+
+    .dock-items {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.95rem 1.35rem;
+    }
+
+    .dock-app {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.52rem;
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: #e4e4e7;
+      transition: transform 0.2s ease;
+    }
+
+    .dock-app:hover {
+      transform: translateY(-2px);
+    }
+
+    .app-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.84rem;
+      color: #ffffff;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 4px 12px -4px rgba(0, 0, 0, 0.6);
+    }
+
+    .ic-sql { background: linear-gradient(145deg, #0d9488, #0f766e); }
+    .ic-python { background: linear-gradient(145deg, #2563eb, #1d4ed8); }
+    .ic-tableau { background: linear-gradient(145deg, #e11d48, #be123c); }
+    .ic-duckdb { background: linear-gradient(145deg, #f59e0b, #d97706); color: #111827; }
+    .ic-bq { background: linear-gradient(145deg, #3b82f6, #1d4ed8); }
+    .ic-looker { background: linear-gradient(145deg, #0284c7, #0369a1); }
+    .ic-streamlit { background: linear-gradient(145deg, #ef4444, #dc2626); }
+    .ic-excel { background: linear-gradient(145deg, #16a34a, #15803d); }
+
+    .skills-detail-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.25rem;
+    }
+
+    .skill-tile {
+      padding: 1.35rem;
+    }
+
+    .skill-tile h4 {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 0.45rem;
+    }
+
+    .skill-tile p {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    /* ============================================================
+       5. CERTIFICATIONS & CREDENTIALS
+       ============================================================ */
     .certs-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -583,266 +723,184 @@
     }
 
     .cert-card {
-      background: #ffffff;
-      border: 1px solid var(--line);
-      border-top: 4px solid var(--primary);
-      border-radius: 16px;
-      padding: 2rem 1.5rem 1.65rem;
-      text-align: center;
+      padding: 1.75rem 1.5rem;
+      align-items: flex-start;
+      text-align: left;
+    }
+
+    .cert-header {
       display: flex;
-      flex-direction: column;
       align-items: center;
-      box-shadow: var(--shadow-card);
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      gap: 1rem;
+      margin-bottom: 1rem;
+      width: 100%;
     }
 
-    .cert-card:nth-child(2) { border-top-color: var(--sky); }
-    .cert-card:nth-child(3) { border-top-color: var(--amber); }
-
-    .cert-card:hover {
-      transform: translateY(-4px);
-      box-shadow: var(--shadow-card-hover);
-    }
-
-    .cert-badge-wrap {
-      width: 92px;
-      height: 92px;
+    .cert-badge {
+      width: 56px;
+      height: 56px;
+      flex-shrink: 0;
+      border-radius: 14px;
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 1.15rem;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      overflow: hidden;
     }
 
-    .cert-badge-wrap img {
-      max-width: 92px;
-      max-height: 92px;
-      width: auto;
-      height: auto;
-      display: block;
+    .cert-badge img {
+      width: 48px;
+      height: 48px;
+      object-fit: contain;
     }
 
-    .cert-emblem {
-      width: 78px;
-      height: 78px;
-      border-radius: 18px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.85rem;
-      color: #ffffff;
-      box-shadow: 0 10px 20px -8px rgba(15, 23, 42, 0.25);
+    .cert-badge.emblem-sky {
+      background: linear-gradient(145deg, rgba(14, 165, 233, 0.28), rgba(37, 99, 235, 0.18));
+      color: #7dd3fc;
+      font-size: 1.35rem;
     }
 
-    .emblem-simplilearn {
-      background: linear-gradient(135deg, #0284c7 0%, #2563eb 100%);
-    }
-
-    .emblem-openlearn {
-      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    .cert-badge.emblem-amber {
+      background: linear-gradient(145deg, rgba(245, 158, 11, 0.28), rgba(217, 119, 6, 0.18));
+      color: #fcd34d;
+      font-size: 1.35rem;
     }
 
     .cert-issuer {
-      font-size: 0.72rem;
-      font-weight: 700;
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 600;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--primary-dark);
-      margin-bottom: 0.35rem;
+      color: var(--accent-teal);
+      margin-bottom: 0.2rem;
     }
 
     .cert-card h4 {
-      font-size: 1.05rem;
-      font-weight: 700;
+      font-size: 1.02rem;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: #ffffff;
       line-height: 1.3;
-      color: var(--ink);
-      margin-bottom: 0.45rem;
     }
 
     .cert-meta {
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin-bottom: 0.85rem;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-bottom: 0.75rem;
     }
 
     .cert-desc {
-      text-align: left;
-      font-size: 0.86rem;
-      line-height: 1.65;
-      color: var(--ink-soft);
-      margin-bottom: 1.35rem;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      line-height: 1.62;
+      margin-bottom: 1.3rem;
       flex-grow: 1;
     }
 
-    .cert-card .btn {
-      padding: 0.62rem 1rem;
-      font-size: 0.75rem;
+    /* ============================================================
+       6. TITANIUM CONTACT FOOTER
+       ============================================================ */
+    #contact {
+      padding: 2rem 0 4.5rem;
     }
 
-    /* --- 5. Core Technical Stack --- */
-    .skills-section {
-      padding: 3.75rem 3.25rem;
-      background: #ffffff;
-    }
-
-    .skills-grid {
+    .contact-panel {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 1.25rem;
-    }
-
-    .skill-item {
-      background: var(--surface-alt);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 1.45rem;
-      transition: transform 0.22s ease, border-color 0.22s ease;
-    }
-
-    .skill-item:hover {
-      transform: translateY(-3px);
-      border-color: #99f6e4;
-    }
-
-    .skill-icon {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
-      display: inline-flex;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 2rem;
+      padding: 2.5rem;
       align-items: center;
-      justify-content: center;
-      font-size: 1.05rem;
-      margin-bottom: 0.9rem;
     }
 
-    .icon-teal { background: #ccfbf1; color: #0f766e; }
-    .icon-sky { background: #e0f2fe; color: #0369a1; }
-    .icon-amber { background: #fef3c7; color: #b45309; }
-    .icon-indigo { background: #e0e7ff; color: #4338ca; }
-
-    .skill-item h4 {
-      font-size: 0.95rem;
+    .contact-left h2 {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
       font-weight: 700;
-      margin-bottom: 0.75rem;
-      color: var(--ink);
-    }
-
-    .skill-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-    }
-
-    .skill-pill {
-      font-size: 0.76rem;
-      font-weight: 500;
-      color: var(--ink-soft);
-      background: #ffffff;
-      border: 1px solid var(--line);
-      padding: 0.24rem 0.58rem;
-      border-radius: 8px;
-    }
-
-    /* --- 6. Warm & Inviting Contact Footer --- */
-    #footer {
-      display: grid;
-      grid-template-columns: 1.15fr 1fr;
-      background: linear-gradient(135deg, #0f172a 0%, #115e59 100%);
+      letter-spacing: -0.03em;
       color: #ffffff;
+      margin-bottom: 0.65rem;
     }
 
-    .footer-left {
-      padding: 3.5rem 3.25rem;
+    .contact-left p {
+      font-size: 0.94rem;
+      color: var(--text-secondary);
+      max-width: 470px;
+      margin-bottom: 1.65rem;
+    }
+
+    .contact-list {
       display: flex;
       flex-direction: column;
-      justify-content: center;
-      border-right: 1px solid rgba(255, 255, 255, 0.12);
+      gap: 0.9rem;
     }
 
-    .footer-left h3 {
-      font-size: 1.65rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      margin-bottom: 0.85rem;
-    }
-
-    .footer-left p {
-      color: #cbd5e1;
-      font-size: 0.95rem;
-      margin-bottom: 1.75rem;
-      max-width: 460px;
-    }
-
-    .footer-left .actions { justify-content: flex-start; }
-
-    .footer-right {
+    .contact-item {
       display: flex;
-      flex-direction: column;
-      background: rgba(15, 23, 42, 0.35);
-    }
-
-    .contact-row {
-      display: grid;
-      grid-template-columns: 110px 1fr;
       align-items: center;
-      padding: 1.75rem 2.75rem;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-      flex: 1;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.95rem 1.2rem;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.08);
     }
 
-    .contact-row:last-child { border-bottom: none; }
-
-    .contact-row .label {
-      font-size: 0.74rem;
-      font-weight: 700;
+    .contact-item span.label {
+      font-size: 0.72rem;
+      font-weight: 600;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: #99f6e4;
+      letter-spacing: 0.09em;
+      color: var(--text-muted);
     }
 
-    .contact-row p, .contact-row a {
-      font-size: 0.95rem;
-      color: #f8fafc;
-      text-decoration: none;
+    .contact-item a,
+    .contact-item span.val {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: #f4f4f5;
     }
 
-    .contact-row a:hover { color: #5eead4; }
+    .contact-item a:hover {
+      color: var(--accent-teal);
+    }
 
-    .social-circles {
+    .social-row {
       display: flex;
-      gap: 0.7rem;
+      gap: 0.55rem;
     }
 
-    .social-circles a {
+    .social-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      color: #ffffff;
-      font-size: 0.98rem;
+      font-size: 0.92rem;
+      color: #e4e4e7;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.14);
     }
 
-    .social-circles a:hover {
-      background: #14b8a6;
-      border-color: #14b8a6;
-      color: #ffffff;
+    .social-btn:hover {
+      color: #090a0d;
+      background: #ffffff;
+      border-color: #ffffff;
       transform: translateY(-2px);
     }
 
     .copyright {
       text-align: center;
-      color: #94a3b8;
-      font-size: 0.8rem;
       margin-top: 2rem;
+      font-size: 0.78rem;
+      color: var(--text-muted);
     }
 
-    /* Subtle Scroll Reveal */
+    /* Scroll reveal */
     .reveal {
       opacity: 0;
-      transform: translateY(20px);
+      transform: translateY(18px);
       transition: opacity 0.6s ease, transform 0.6s ease;
     }
 
@@ -851,440 +909,489 @@
       transform: translateY(0);
     }
 
+    /* Accessibility: Apple HIG Reduce Transparency & Motion */
+    @media (prefers-reduced-transparency: reduce) {
+      .liquid-nav,
+      .glass-card,
+      .stack-dock,
+      .btn-glass {
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        background: var(--surface-card-solid);
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .reveal { opacity: 1; transform: none; transition: none; }
       .status-dot { animation: none; }
+      .glass-card:hover, .btn-primary:hover, .btn-glass:hover { transform: none; }
     }
 
-    /* --- Responsive Mobile Layout --- */
-    @media (max-width: 960px) {
-      .featured { padding: 3rem 1.75rem; }
-      .projects-wrap, .certs-section, .skills-section { padding: 2.75rem 1.5rem; }
-      .posts { grid-template-columns: 1fr; }
+    /* ============================================================
+       7. RESPONSIVE BREAKPOINTS
+       ============================================================ */
+    @media (max-width: 1024px) {
+      .featured-grid { grid-template-columns: 1fr; }
+      .secondary-grid { grid-template-columns: repeat(2, 1fr); }
       .certs-grid { grid-template-columns: 1fr; }
-      .skills-grid { grid-template-columns: repeat(2, 1fr); }
-      .hero-stats { grid-template-columns: repeat(2, 1fr); }
-      #footer { grid-template-columns: 1fr; }
-      .footer-left {
-        padding: 2.5rem 1.75rem;
-        border-right: none;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-      }
-      .contact-row {
-        grid-template-columns: 1fr;
-        gap: 0.35rem;
-        padding: 1.4rem 1.75rem;
-      }
+      .skills-detail-grid { grid-template-columns: repeat(2, 1fr); }
+      .contact-panel { grid-template-columns: 1fr; padding: 2rem; }
     }
 
-    @media (max-width: 640px) {
-      #nav { padding: 0 0.65rem; height: 56px; }
-      .nav-links a { padding: 0.45rem 0.65rem; font-size: 0.72rem; }
-      .nav-icons { display: none; }
-      .skills-grid { grid-template-columns: 1fr; }
+    @media (max-width: 760px) {
+      .status-chip { display: none; }
+      .brand span { display: none; }
+      .nav-links a { padding: 0.38rem 0.68rem; font-size: 0.76rem; }
+      #hero { padding: 3.75rem 0 3rem; }
+      .metrics-bar { grid-template-columns: repeat(2, 1fr); gap: 0.75rem 0; }
+      .metric-cell:nth-child(2n) { border-right: none; }
+      .secondary-grid { grid-template-columns: 1fr; }
+      .skills-detail-grid { grid-template-columns: 1fr; }
+      .contact-item { flex-direction: column; align-items: flex-start; gap: 0.25rem; }
     }
   </style>
 </head>
 <body>
 
-  <!-- 1. Welcoming Hero Intro -->
-  <header id="intro">
-    <div class="status-pill">
-      <span class="status-dot" aria-hidden="true"></span>
-      Open to International Remote Data &amp; BI Roles
-    </div>
-    <h1>Hi, I'm <span class="gradient-name">Olanihun Maroof</span></h1>
-    <div class="hero-role">Data Analyst &amp; Analytics Engineer &bull; Energy, Finance &amp; BI</div>
-    <p class="hero-bio">
-      I turn messy, multi-million-row datasets into clear SQL warehouses, interactive Tableau &amp; Looker Studio dashboards, and grounded AI analytics apps that help teams make faster decisions.
-    </p>
-    <div class="hero-actions">
-      <a href="#projects" class="btn-hero-primary">
-        <i class="fa-solid fa-chart-column"></i> Explore Projects
+  <!-- 1. Floating Liquid Glass Navigation -->
+  <div class="nav-shell">
+    <nav class="liquid-nav" aria-label="Primary Navigation">
+      <a href="#hero" class="brand">
+        <span class="brand-mark">OM</span>
+        <span>Olanihun Maroof</span>
       </a>
-      <a href="#footer" class="btn-hero-ghost">
-        <i class="fa-solid fa-paper-plane"></i> Let's Connect
-      </a>
-    </div>
 
-    <div class="hero-stats">
-      <div class="hero-stat">
-        <span class="stat-num">5</span>
-        <span class="stat-label">Live BI &amp; Data Projects</span>
+      <ul class="nav-links">
+        <li><a href="#projects" class="active">Projects</a></li>
+        <li><a href="#stack">Stack</a></li>
+        <li><a href="#certifications">Credentials</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <div class="nav-right">
+        <span class="status-chip">
+          <span class="status-dot" aria-hidden="true"></span>
+          Open for Roles
+        </span>
+        <a href="mailto:olanihunmaroof@gmail.com" class="nav-cta">Connect</a>
       </div>
-      <div class="hero-stat">
-        <span class="stat-num">7.12M+</span>
-        <span class="stat-label">Rows Audited in SQL</span>
+    </nav>
+  </div>
+
+  <!-- 2. Hero Intro -->
+  <header id="hero">
+    <div class="container">
+      <div class="role-pill">
+        <span class="dot" aria-hidden="true"></span>
+        Data Analyst &amp; BI Developer
       </div>
-      <div class="hero-stat">
-        <span class="stat-num">34,936+</span>
-        <span class="stat-label">Power Assets Mapped</span>
+      <h1>Olanihun Maroof</h1>
+      <div class="hero-subtitle">Data Analyst &amp; Analytics Engineer</div>
+      <p class="hero-desc">
+        Building reproducible SQL data warehouses, statistical pipelines, and interactive business intelligence suites from multi-million-row energy, financial, and marketplace datasets.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#projects" class="btn-primary">
+          Explore Work <i class="fa-solid fa-arrow-right"></i>
+        </a>
+        <a href="#contact" class="btn-glass">
+          <i class="fa-regular fa-envelope"></i> Get in Touch
+        </a>
       </div>
-      <div class="hero-stat">
-        <span class="stat-num">3</span>
-        <span class="stat-label">Verified Credentials</span>
+
+      <div class="metrics-bar">
+        <div class="metric-cell">
+          <span class="metric-value">7.12M+</span>
+          <span class="metric-label">Rows Audited</span>
+        </div>
+        <div class="metric-cell">
+          <span class="metric-value">34.9K+</span>
+          <span class="metric-label">Power Assets Mapped</span>
+        </div>
+        <div class="metric-cell">
+          <span class="metric-value">5</span>
+          <span class="metric-label">Live BI &amp; Data Suites</span>
+        </div>
+        <div class="metric-cell">
+          <span class="metric-value">3</span>
+          <span class="metric-label">Verified Credentials</span>
+        </div>
       </div>
     </div>
   </header>
 
-  <div class="wrapper">
-    <!-- 2. Sticky Glass Navigation Bar -->
-    <nav id="nav" aria-label="Primary Navigation">
-      <ul class="nav-links">
-        <li><a href="#projects" class="active">Projects</a></li>
-        <li><a href="#certifications">Certifications</a></li>
-        <li><a href="#skills">Tech Stack</a></li>
-        <li><a href="#footer">Contact</a></li>
-      </ul>
-      <ul class="nav-icons">
-        <li><a href="https://www.linkedin.com/in/olanihun-maroof-b296a6317/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a></li>
-        <li><a href="https://github.com/Blocksane" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fa-brands fa-github"></i></a></li>
-        <li><a href="mailto:olanihunmaroof@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope"></i></a></li>
-      </ul>
-    </nav>
+  <main class="container">
 
-    <!-- Main Content Sheet -->
-    <main id="main">
+    <!-- 3. Selected Works (2 Featured Energy Cards + 3 Supporting Cards) -->
+    <section id="projects" class="block">
+      <div class="section-head reveal">
+        <div>
+          <span class="section-kicker">01 / Selected Works</span>
+          <h2 class="section-title">Interactive Data Systems &amp; Business Intelligence</h2>
+        </div>
+        <p class="section-sub">Production dashboards, cloud warehouses &amp; analytics apps</p>
+      </div>
 
-      <!-- Featured Project (Top Full-Width Spotlight) -->
-      <section id="projects" class="featured reveal">
-        <span class="eyebrow"><i class="fa-solid fa-star"></i> Featured Project &bull; DuckDB SQL &amp; 3-Tab Tableau Suite</span>
-        <h2>
-          <a href="https://public.tableau.com/views/GlobalPowerTransitionPlantAssetBISuite/01_Executive_Overview?:language=en-US&:sid=&:redirect=auth&:display_count=n&:origin=viz_share_link" target="_blank" rel="noopener noreferrer">
-            Global Power Transition &amp; Plant Asset BI Suite (2000&ndash;2025)
+      <!-- Top 2-Column Featured Energy BI Suites -->
+      <div class="featured-grid">
+
+        <!-- Featured 1: Global Power Transition -->
+        <article class="glass-card project-card reveal">
+          <div class="card-meta-row">
+            <span class="card-domain">Global Power Transition</span>
+            <div class="tag-group">
+              <span class="tag tag-amber">DuckDB SQL</span>
+              <span class="tag tag-sky">Tableau Public</span>
+              <span class="tag tag-teal">Ember &amp; WRI</span>
+            </div>
+          </div>
+          <h3 class="project-title">
+            <a href="https://public.tableau.com/views/GlobalPowerTransitionPlantAssetBISuite/01_Executive_Overview?:language=en-US&:sid=&:redirect=auth&:display_count=n&:origin=viz_share_link" target="_blank" rel="noopener noreferrer">
+              Global Power Transition &amp; Plant Asset BI Suite
+            </a>
+          </h3>
+          <a href="https://public.tableau.com/views/GlobalPowerTransitionPlantAssetBISuite/01_Executive_Overview?:language=en-US&:sid=&:redirect=auth&:display_count=n&:origin=viz_share_link" target="_blank" rel="noopener noreferrer" class="preview-frame">
+            <img src="images/01_executive_overview.png" alt="Global Power Transition & Plant Asset BI Suite — Executive Overview Dashboard" />
           </a>
-        </h2>
-        <p class="lead">
-          End-to-end DuckDB SQL star schema and 3-tab interactive Tableau Public suite analyzing 26 years of global electricity generation (Ember, 2000&ndash;2025) across 209 economies alongside 34,936 physical power stations (5,706.9 GW, WRI). Surfaces a 42.5% global clean share, +30.4% YoY solar growth, and the plant-scale capacity asymmetry where renewables represent 71% of facilities but 27.2% of installed capacity.
-        </p>
-        <div class="kpi-chips">
-          <span class="kpi-chip"><i class="fa-solid fa-bolt"></i> 31,984.5 TWh Modeled</span>
-          <span class="kpi-chip"><i class="fa-solid fa-leaf"></i> 42.5% Clean Share</span>
-          <span class="kpi-chip"><i class="fa-solid fa-solar-panel"></i> +30.4% YoY Solar Growth</span>
-          <span class="kpi-chip"><i class="fa-solid fa-globe"></i> 209 Markets &amp; 34,936 Plants</span>
-        </div>
-        <a href="https://public.tableau.com/views/GlobalPowerTransitionPlantAssetBISuite/01_Executive_Overview?:language=en-US&:sid=&:redirect=auth&:display_count=n&:origin=viz_share_link" target="_blank" rel="noopener noreferrer" class="image-frame">
-          <img src="images/01_executive_overview.png" alt="Global Power Transition & Plant Asset BI Suite — Executive Overview Dashboard" />
-        </a>
-        <div class="actions">
-          <a href="https://public.tableau.com/views/GlobalPowerTransitionPlantAssetBISuite/01_Executive_Overview?:language=en-US&:sid=&:redirect=auth&:display_count=n&:origin=viz_share_link" target="_blank" rel="noopener noreferrer" class="btn btn-solid">
-            <i class="fa-solid fa-arrow-up-right-from-square"></i> Explore Live Dashboard
-          </a>
-          <a href="https://github.com/Blocksane/global-power-transition-bi-suite" target="_blank" rel="noopener noreferrer" class="btn">
-            <i class="fa-brands fa-github"></i> View SQL &amp; Code
-          </a>
-        </div>
-      </section>
-
-      <!-- 3. Balanced 2x2 Project Grid -->
-      <section class="projects-wrap">
-        <div class="section-header reveal">
-          <h3>Selected Analytics &amp; BI Projects</h3>
-          <p>Interactive dashboards, cloud data warehouses, statistical pipelines, and AI-powered financial tools built end-to-end.</p>
-        </div>
-
-        <div class="posts">
-
-          <!-- NEW Project: U.S. State Electricity & Clean Energy Outreach Suite -->
-          <article class="project-card reveal">
-            <div class="card-top-row">
-              <div class="tag-row">
-                <span class="tech-pill">Tableau Public</span>
-                <span class="tech-pill sky">U.S. EIA API v2</span>
-                <span class="tech-pill amber">Form 861 &amp; 860M</span>
-              </div>
-              <span class="badge-new">New</span>
-            </div>
-            <h3>
-              <a href="https://public.tableau.com/views/STATELEVELETA/01_State_Priority_Map?:language=en-US&:sid=&:redirect=auth&:display_count=n&:origin=viz_share_link" target="_blank" rel="noopener noreferrer">
-                U.S. State Electricity &amp; Clean Energy Outreach Suite
-              </a>
-            </h3>
-            <a href="https://public.tableau.com/views/STATELEVELETA/01_State_Priority_Map?:language=en-US&:sid=&:redirect=auth&:display_count=n&:origin=viz_share_link" target="_blank" rel="noopener noreferrer" class="image-frame">
-              <img src="images/us-utility-explorer.png" alt="U.S. Utility Target Explorer — Commercial Rate vs. C&I Load Matrix & Ranked Table" />
-            </a>
-            <p>
-              Three-tab interactive Tableau suite analyzing U.S. EIA retail rates (2018&ndash;2026), Form EIA-861 dynamic pricing tariffs, and 188,157 MW of planned solar &amp; battery storage pipelines. Combines a national state priority map, a single-state seasonality &amp; rate-inflation playbook, and a cross-filtered Commercial Rate vs. C&amp;I Load utility targeting matrix.
-            </p>
-            <div class="actions">
-              <a href="https://public.tableau.com/views/STATELEVELETA/01_State_Priority_Map?:language=en-US&:sid=&:redirect=auth&:display_count=n&:origin=viz_share_link" target="_blank" rel="noopener noreferrer" class="btn btn-solid">
-                <i class="fa-solid fa-arrow-up-right-from-square"></i> Live Dashboard
-              </a>
-            </div>
-          </article>
-
-          <!-- Project: AI Financial Analytics App -->
-          <article class="project-card reveal">
-            <div class="card-top-row">
-              <div class="tag-row">
-                <span class="tech-pill">Python</span>
-                <span class="tech-pill sky">Streamlit</span>
-                <span class="tech-pill amber">Gemini API</span>
-              </div>
-            </div>
-            <h3>
-              <a href="https://blocksane-ai-financial-analyst.streamlit.app/" target="_blank" rel="noopener noreferrer">
-                AI-Assisted Financial Analytics App
-              </a>
-            </h3>
-            <a href="https://blocksane-ai-financial-analyst.streamlit.app/" target="_blank" rel="noopener noreferrer" class="image-frame">
-              <img src="images/ai-financial-app.png" alt="AI-Assisted Financial & Executive Analytics Streamlit App" />
-            </a>
-            <p>
-              Production AI analytics app converting multi-year corporate financial PDFs into structured KPI tables, trend charts, and strictly grounded executive Q&amp;A with page-level <code>[Page X]</code> citations and a built-in hallucination guard.
-            </p>
-            <div class="actions">
-              <a href="https://blocksane-ai-financial-analyst.streamlit.app/" target="_blank" rel="noopener noreferrer" class="btn btn-solid">
-                <i class="fa-solid fa-rocket"></i> Live App
-              </a>
-              <a href="https://github.com/Blocksane/ai-financial-analyst-app" target="_blank" rel="noopener noreferrer" class="btn">
-                <i class="fa-brands fa-github"></i> View Code
-              </a>
-            </div>
-          </article>
-
-          <!-- Project: NYC Yellow Taxi -->
-          <article class="project-card reveal">
-            <div class="card-top-row">
-              <div class="tag-row">
-                <span class="tech-pill">DuckDB</span>
-                <span class="tech-pill sky">Python &amp; SciPy</span>
-                <span class="tech-pill amber">OLS Regression</span>
-              </div>
-            </div>
-            <h3>
-              <a href="https://github.com/Blocksane/nyc-taxi-duckdb-analytics" target="_blank" rel="noopener noreferrer">
-                NYC Yellow Taxi Pipeline (7.12M Rows)
-              </a>
-            </h3>
-            <a href="https://github.com/Blocksane/nyc-taxi-duckdb-analytics" target="_blank" rel="noopener noreferrer" class="image-frame">
-              <img src="images/nyc-taxi-tips.png" alt="NYC Yellow Taxi Mean Credit Card Tip % by Pickup Borough" />
-            </a>
-            <p>
-              Audited 7.12M raw 2026 NYC Yellow Taxi Parquet trips in DuckDB, retaining 6.70M clean rows (94.09%) without vendor bias. Modeled tipping drivers via Welch's t-test and OLS (<em>R</em><sup>2</sup> = 0.223), proving duration cuts tips by &minus;0.28 pp/min.
-            </p>
-            <div class="actions">
-              <a href="https://github.com/Blocksane/nyc-taxi-duckdb-analytics" target="_blank" rel="noopener noreferrer" class="btn btn-solid">
-                <i class="fa-brands fa-github"></i> View Project
-              </a>
-              <a href="https://colab.research.google.com/github/Blocksane/nyc-taxi-duckdb-analytics/blob/main/01_nyc_taxi_duckdb_pipeline.ipynb" target="_blank" rel="noopener noreferrer" class="btn">
-                <i class="fa-solid fa-code"></i> Open Colab
-              </a>
-            </div>
-          </article>
-
-          <!-- Project: Olist BigQuery + Looker Studio -->
-          <article class="project-card reveal">
-            <div class="card-top-row">
-              <div class="tag-row">
-                <span class="tech-pill">Google BigQuery</span>
-                <span class="tech-pill sky">SQL Views</span>
-                <span class="tech-pill amber">Looker Studio</span>
-              </div>
-            </div>
-            <h3>
-              <a href="https://datastudio.google.com/reporting/ca36c84d-1afd-4d8f-924b-013b882410d6/page/Ri1FG" target="_blank" rel="noopener noreferrer">
-                Olist E-Commerce Warehouse &amp; BI
-              </a>
-            </h3>
-            <a href="https://datastudio.google.com/reporting/ca36c84d-1afd-4d8f-924b-013b882410d6/page/Ri1FG" target="_blank" rel="noopener noreferrer" class="image-frame">
-              <img src="images/olist-dashboard.png" alt="Olist E-Commerce Looker Studio Executive Dashboard" />
-            </a>
-            <p>
-              Modeled 7 relational tables covering 100,000 Brazilian marketplace orders in Google BigQuery, resolving multi-item and installment payment fan-out joins with SQL views and an interactive Looker Studio dashboard diagnosing 1-star review spikes.
-            </p>
-            <div class="actions">
-              <a href="https://datastudio.google.com/reporting/ca36c84d-1afd-4d8f-924b-013b882410d6/page/Ri1FG" target="_blank" rel="noopener noreferrer" class="btn btn-solid">
-                <i class="fa-solid fa-chart-pie"></i> Dashboard
-              </a>
-              <a href="https://github.com/Blocksane/olist-ecommerce-analytics-bigquery" target="_blank" rel="noopener noreferrer" class="btn">
-                <i class="fa-brands fa-github"></i> View Code
-              </a>
-            </div>
-          </article>
-
-        </div>
-      </section>
-
-      <!-- 4. Certifications & Credentials -->
-      <section id="certifications" class="certs-section">
-        <div class="section-header reveal">
-          <h3>Certifications &amp; Credentials</h3>
-          <p>Verified coursework and hands-on training across SQL, Tableau, Excel visualisations, and business analytics.</p>
-        </div>
-
-        <div class="certs-grid">
-
-          <!-- Cert 1: Cisco -->
-          <article class="cert-card reveal">
-            <div class="cert-badge-wrap">
-              <img src="certificates/data-analytics-essentials.png" alt="Cisco Networking Academy Verified Data Analytics Essentials Badge" />
-            </div>
-            <span class="cert-issuer">Cisco Networking Academy</span>
-            <h4>Data Analytics Essentials</h4>
-            <div class="cert-meta">Issued Dec 28, 2026 &bull; ID: 3c6f6832</div>
-            <p class="cert-desc">
-              Hands-on labs in SQL, Tableau, and Excel covering data acquisition, transformation, statistical analysis, data preparation, and executive storytelling.
-            </p>
-            <div class="actions">
-              <a href="https://www.credly.com/badges/c832420c-b58e-41bf-ac51-7264aed4833e/public_url" target="_blank" rel="noopener noreferrer" class="btn btn-solid">Verify Badge</a>
-              <a href="certificates/DataAnalyticsEssentialsUpdate20261228-22-ymh8bw.pdf" target="_blank" rel="noopener noreferrer" class="btn">View PDF</a>
-            </div>
-          </article>
-
-          <!-- Cert 2: Simplilearn -->
-          <article class="cert-card reveal">
-            <div class="cert-badge-wrap">
-              <div class="cert-emblem emblem-simplilearn" aria-hidden="true">
-                <i class="fa-solid fa-chart-line"></i>
-              </div>
-            </div>
-            <span class="cert-issuer">Simplilearn SkillUp</span>
-            <h4>Fundamentals of Business Analytics</h4>
-            <div class="cert-meta">Issued Dec 19, 2026 &bull; Code: 11187018</div>
-            <p class="cert-desc">
-              Core business analytics frameworks translating raw operational and financial data into structured KPIs, diagnostic insights, and strategic decisions.
-            </p>
-            <div class="actions">
-              <a href="certificates/business%20analytics.pdf" target="_blank" rel="noopener noreferrer" class="btn">View Certificate</a>
-            </div>
-          </article>
-
-          <!-- Cert 3: OpenLearn -->
-          <article class="cert-card reveal">
-            <div class="cert-badge-wrap">
-              <div class="cert-emblem emblem-openlearn" aria-hidden="true">
-                <i class="fa-solid fa-table-columns"></i>
-              </div>
-            </div>
-            <span class="cert-issuer">The Open University (OpenLearn)</span>
-            <h4>Data Analysis: Visualisations in Excel</h4>
-            <div class="cert-meta">Issued Dec 6, 2026 &bull; Course Code: B126_3</div>
-            <p class="cert-desc">
-              Systematic business decision-making in Microsoft Excel covering univariate &amp; bivariate analysis, histograms, scatter diagrams, and variable relationships.
-            </p>
-            <div class="actions">
-              <a href="certificates/data%20analysis.pdf" target="_blank" rel="noopener noreferrer" class="btn">View Certificate</a>
-            </div>
-          </article>
-
-        </div>
-      </section>
-
-      <!-- 5. Core Technical Stack -->
-      <section id="skills" class="skills-section">
-        <div class="section-header reveal">
-          <h3>Core Technical Stack</h3>
-          <p>Modern analytics tooling used across cloud warehousing, statistical modeling, executive BI, and AI workflows.</p>
-        </div>
-
-        <div class="skills-grid">
-          <div class="skill-item reveal">
-            <div class="skill-icon icon-teal"><i class="fa-solid fa-database"></i></div>
-            <h4>SQL &amp; Warehousing</h4>
-            <div class="skill-pills">
-              <span class="skill-pill">BigQuery</span>
-              <span class="skill-pill">DuckDB</span>
-              <span class="skill-pill">PostgreSQL</span>
-              <span class="skill-pill">Star Schema</span>
-              <span class="skill-pill">Window Functions</span>
-              <span class="skill-pill">Data Audits</span>
-            </div>
-          </div>
-
-          <div class="skill-item reveal">
-            <div class="skill-icon icon-sky"><i class="fa-brands fa-python"></i></div>
-            <h4>Python &amp; Statistics</h4>
-            <div class="skill-pills">
-              <span class="skill-pill">Pandas</span>
-              <span class="skill-pill">NumPy</span>
-              <span class="skill-pill">SciPy</span>
-              <span class="skill-pill">Statsmodels OLS</span>
-              <span class="skill-pill">Parquet / ZSTD</span>
-            </div>
-          </div>
-
-          <div class="skill-item reveal">
-            <div class="skill-icon icon-amber"><i class="fa-solid fa-chart-area"></i></div>
-            <h4>BI &amp; Visualization</h4>
-            <div class="skill-pills">
-              <span class="skill-pill">Tableau Public</span>
-              <span class="skill-pill">Looker Studio</span>
-              <span class="skill-pill">MS Excel</span>
-              <span class="skill-pill">Matplotlib</span>
-              <span class="skill-pill">KPI Design</span>
-            </div>
-          </div>
-
-          <div class="skill-item reveal">
-            <div class="skill-icon icon-indigo"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
-            <h4>AI Analytics</h4>
-            <div class="skill-pills">
-              <span class="skill-pill">Gemini API</span>
-              <span class="skill-pill">Streamlit</span>
-              <span class="skill-pill">Structured JSON</span>
-              <span class="skill-pill">Grounded Q&amp;A</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 6. Split Contact Footer -->
-      <footer id="footer">
-        <div class="footer-left">
-          <h3>Let's Build Something Impactful</h3>
-          <p>
-            Open to remote Data Analyst, BI Analyst, and Analytics Engineer opportunities worldwide.
-            Reach out directly for interviews, collaborations, or a live walk-through of any project above.
+          <div class="card-kpi-line">209 Economies &bull; 34,936 Plants (5,706.9 GW) &bull; 42.5% Clean Share</div>
+          <p class="card-desc">
+            End-to-end DuckDB SQL star schema and 3-tab Tableau Public suite analyzing 26 years of global electricity generation (2000&ndash;2025) alongside physical plant capacity, surfacing +30.4% YoY solar growth and renewable capacity asymmetry.
           </p>
-          <div class="actions">
-            <a href="mailto:olanihunmaroof@gmail.com" class="btn-hero-primary">
-              <i class="fa-solid fa-envelope"></i> Send Me an Email
+          <div class="card-actions">
+            <a href="https://public.tableau.com/views/GlobalPowerTransitionPlantAssetBISuite/01_Executive_Overview?:language=en-US&:sid=&:redirect=auth&:display_count=n&:origin=viz_share_link" target="_blank" rel="noopener noreferrer" class="btn-card">
+              View Dashboard <i class="fa-solid fa-arrow-right"></i>
+            </a>
+            <a href="https://github.com/Blocksane/global-power-transition-bi-suite" target="_blank" rel="noopener noreferrer" class="btn-card btn-card-ghost">
+              <i class="fa-brands fa-github"></i> SQL &amp; Code
             </a>
           </div>
-        </div>
-        <div class="footer-right">
-          <div class="contact-row">
-            <span class="label">Location</span>
-            <p>Nigeria (Available Worldwide &mdash; Remote)</p>
+        </article>
+
+        <!-- Featured 2: U.S. Clean Energy Outreach -->
+        <article class="glass-card project-card reveal">
+          <div class="card-meta-row">
+            <span class="card-domain">U.S. Clean Energy Outreach</span>
+            <div class="tag-group">
+              <span class="tag tag-sky">U.S. EIA API v2</span>
+              <span class="tag tag-teal">Tableau Public</span>
+              <span class="tag tag-amber">Form 861 &amp; 860M</span>
+            </div>
           </div>
-          <div class="contact-row">
+          <h3 class="project-title">
+            <a href="https://public.tableau.com/views/STATELEVELETA/01_State_Priority_Map?:language=en-US&:sid=&:redirect=auth&:display_count=n&:origin=viz_share_link" target="_blank" rel="noopener noreferrer">
+              U.S. State Electricity &amp; Clean Energy Outreach Suite
+            </a>
+          </h3>
+          <a href="https://public.tableau.com/views/STATELEVELETA/01_State_Priority_Map?:language=en-US&:sid=&:redirect=auth&:display_count=n&:origin=viz_share_link" target="_blank" rel="noopener noreferrer" class="preview-frame">
+            <img src="images/us-utility-explorer.png" alt="U.S. Utility Target Explorer — Commercial Rate vs. C&I Load Opportunity Matrix" />
+          </a>
+          <div class="card-kpi-line">50 States + DC &bull; 188,157 MW Solar/BESS Pipeline &bull; Dynamic Tariff Matrix</div>
+          <p class="card-desc">
+            Three-tab interactive Tableau targeting funnel combining a national state priority map, a single-state seasonality &amp; rate-inflation playbook (2018&ndash;2026), and a cross-filtered Commercial Rate vs. C&amp;I Load utility explorer.
+          </p>
+          <div class="card-actions">
+            <a href="https://public.tableau.com/views/STATELEVELETA/01_State_Priority_Map?:language=en-US&:sid=&:redirect=auth&:display_count=n&:origin=viz_share_link" target="_blank" rel="noopener noreferrer" class="btn-card">
+              View Dashboard <i class="fa-solid fa-arrow-right"></i>
+            </a>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- Supporting 3-Column Project Grid -->
+      <div class="secondary-grid">
+
+        <!-- Project 3: AI Financial Analyst App -->
+        <article class="glass-card project-card reveal">
+          <div class="card-meta-row">
+            <div class="tag-group">
+              <span class="tag tag-sky">Python</span>
+              <span class="tag tag-amber">Streamlit</span>
+              <span class="tag tag-teal">Gemini API</span>
+            </div>
+          </div>
+          <h3 class="project-title">
+            <a href="https://blocksane-ai-financial-analyst.streamlit.app/" target="_blank" rel="noopener noreferrer">
+              AI-Assisted Financial Analytics App
+            </a>
+          </h3>
+          <a href="https://blocksane-ai-financial-analyst.streamlit.app/" target="_blank" rel="noopener noreferrer" class="preview-frame">
+            <img src="images/ai-financial-app.png" alt="AI-Assisted Financial & Executive Analytics Streamlit App" />
+          </a>
+          <p class="card-desc">
+            Production AI app turning multi-year corporate financial PDFs into structured KPI tables, trend charts, and citation-grounded Q&amp;A with page-level <code>[Page X]</code> references and a hallucination guard.
+          </p>
+          <div class="card-actions">
+            <a href="https://blocksane-ai-financial-analyst.streamlit.app/" target="_blank" rel="noopener noreferrer" class="btn-card">
+              Live App <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+            <a href="https://github.com/Blocksane/ai-financial-analyst-app" target="_blank" rel="noopener noreferrer" class="btn-card btn-card-ghost">
+              Code
+            </a>
+          </div>
+        </article>
+
+        <!-- Project 4: NYC Yellow Taxi Pipeline -->
+        <article class="glass-card project-card reveal">
+          <div class="card-meta-row">
+            <div class="tag-group">
+              <span class="tag tag-amber">DuckDB</span>
+              <span class="tag tag-sky">SciPy</span>
+              <span class="tag tag-teal">OLS Model</span>
+            </div>
+          </div>
+          <h3 class="project-title">
+            <a href="https://github.com/Blocksane/nyc-taxi-duckdb-analytics" target="_blank" rel="noopener noreferrer">
+              NYC Yellow Taxi Pipeline (7.12M Rows)
+            </a>
+          </h3>
+          <a href="https://github.com/Blocksane/nyc-taxi-duckdb-analytics" target="_blank" rel="noopener noreferrer" class="preview-frame">
+            <img src="images/nyc-taxi-tips.png" alt="NYC Yellow Taxi Mean Credit Card Tip Percentage by Pickup Borough" />
+          </a>
+          <p class="card-desc">
+            Audited 7.12M raw 2026 Parquet trips in DuckDB, retaining 6.70M clean rows (94.09%) without vendor bias. Modeled tipping drivers via Welch's t-test and OLS (<em>R</em><sup>2</sup> = 0.223), isolating a &minus;0.28 pp/min duration effect.
+          </p>
+          <div class="card-actions">
+            <a href="https://github.com/Blocksane/nyc-taxi-duckdb-analytics" target="_blank" rel="noopener noreferrer" class="btn-card">
+              View Repo <i class="fa-solid fa-arrow-right"></i>
+            </a>
+            <a href="https://colab.research.google.com/github/Blocksane/nyc-taxi-duckdb-analytics/blob/main/01_nyc_taxi_duckdb_pipeline.ipynb" target="_blank" rel="noopener noreferrer" class="btn-card btn-card-ghost">
+              Colab
+            </a>
+          </div>
+        </article>
+
+        <!-- Project 5: Olist E-Commerce Warehouse -->
+        <article class="glass-card project-card reveal">
+          <div class="card-meta-row">
+            <div class="tag-group">
+              <span class="tag tag-sky">BigQuery</span>
+              <span class="tag tag-teal">SQL Views</span>
+              <span class="tag tag-amber">Looker Studio</span>
+            </div>
+          </div>
+          <h3 class="project-title">
+            <a href="https://datastudio.google.com/reporting/ca36c84d-1afd-4d8f-924b-013b882410d6/page/Ri1FG" target="_blank" rel="noopener noreferrer">
+              Olist E-Commerce Warehouse &amp; BI
+            </a>
+          </h3>
+          <a href="https://datastudio.google.com/reporting/ca36c84d-1afd-4d8f-924b-013b882410d6/page/Ri1FG" target="_blank" rel="noopener noreferrer" class="preview-frame">
+            <img src="images/olist-dashboard.png" alt="Olist E-Commerce Looker Studio Executive Dashboard" />
+          </a>
+          <p class="card-desc">
+            Modeled 7 relational tables across 100,000 Brazilian marketplace orders in Google BigQuery, resolving multi-item and installment payment fan-out joins to diagnose delivery delays driving 1-star review spikes.
+          </p>
+          <div class="card-actions">
+            <a href="https://datastudio.google.com/reporting/ca36c84d-1afd-4d8f-924b-013b882410d6/page/Ri1FG" target="_blank" rel="noopener noreferrer" class="btn-card">
+              Dashboard <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+            <a href="https://github.com/Blocksane/olist-ecommerce-analytics-bigquery" target="_blank" rel="noopener noreferrer" class="btn-card btn-card-ghost">
+              Code
+            </a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- 4. Core Technical Stack (Dock + Capabilities) -->
+    <section id="stack" class="block">
+      <div class="section-head reveal">
+        <div>
+          <span class="section-kicker">02 / Technical Architecture</span>
+          <h2 class="section-title">Core Analytics &amp; Engineering Stack</h2>
+        </div>
+      </div>
+
+      <div class="stack-dock reveal" aria-label="Core Technical Stack Dock">
+        <span class="dock-label">Core Technical Stack</span>
+        <div class="dock-items">
+          <span class="dock-app"><span class="app-icon ic-sql"><i class="fa-solid fa-database"></i></span> SQL</span>
+          <span class="dock-app"><span class="app-icon ic-python"><i class="fa-brands fa-python"></i></span> Python</span>
+          <span class="dock-app"><span class="app-icon ic-tableau"><i class="fa-solid fa-chart-simple"></i></span> Tableau</span>
+          <span class="dock-app"><span class="app-icon ic-duckdb"><i class="fa-solid fa-bolt"></i></span> DuckDB</span>
+          <span class="dock-app"><span class="app-icon ic-bq"><i class="fa-solid fa-magnifying-glass-chart"></i></span> BigQuery</span>
+          <span class="dock-app"><span class="app-icon ic-looker"><i class="fa-solid fa-chart-pie"></i></span> Looker Studio</span>
+          <span class="dock-app"><span class="app-icon ic-streamlit"><i class="fa-solid fa-crown"></i></span> Streamlit</span>
+          <span class="dock-app"><span class="app-icon ic-excel"><i class="fa-solid fa-table"></i></span> Excel</span>
+        </div>
+      </div>
+
+      <div class="skills-detail-grid">
+        <div class="glass-card skill-tile reveal">
+          <h4>SQL &amp; Warehousing</h4>
+          <p>BigQuery, DuckDB, PostgreSQL, Star Schema Modeling, CTEs, Window Functions, Fan-Out &amp; Grain Audits</p>
+        </div>
+        <div class="glass-card skill-tile reveal">
+          <h4>Python &amp; Statistics</h4>
+          <p>Pandas, NumPy, SciPy (Welch's t-test), Statsmodels (OLS Regression), Parquet / ZSTD ETL, EIA API Ingestion</p>
+        </div>
+        <div class="glass-card skill-tile reveal">
+          <h4>BI &amp; Executive Design</h4>
+          <p>Tableau Public (Parameters, Scoped Actions), Looker Studio, Advanced MS Excel, KPI Architecture</p>
+        </div>
+        <div class="glass-card skill-tile reveal">
+          <h4>AI Analytics Workflows</h4>
+          <p>Google Gemini API, Streamlit Deployment, Structured JSON Extraction, Citation-Grounded Q&amp;A</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Certifications & Credentials -->
+    <section id="certifications" class="block">
+      <div class="section-head reveal">
+        <div>
+          <span class="section-kicker">03 / Verified Credentials</span>
+          <h2 class="section-title">Certifications &amp; Training</h2>
+        </div>
+        <p class="section-sub">Verified badges and completion certificates</p>
+      </div>
+
+      <div class="certs-grid">
+
+        <!-- Cisco -->
+        <article class="glass-card cert-card reveal">
+          <div class="cert-header">
+            <div class="cert-badge">
+              <img src="certificates/data-analytics-essentials.png" alt="Cisco Data Analytics Essentials Verified Badge" />
+            </div>
+            <div>
+              <span class="cert-issuer">Cisco Networking Academy</span>
+              <h4>Data Analytics Essentials</h4>
+            </div>
+          </div>
+          <div class="cert-meta">Issued Dec 28, 2026 &bull; ID: 3c6f6832</div>
+          <p class="cert-desc">
+            Hands-on labs in SQL, Tableau, and Excel covering data acquisition, transformation, statistical analysis, and executive storytelling.
+          </p>
+          <div class="card-actions">
+            <a href="https://www.credly.com/badges/c832420c-b58e-41bf-ac51-7264aed4833e/public_url" target="_blank" rel="noopener noreferrer" class="btn-card">
+              Verify Badge <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+            <a href="certificates/DataAnalyticsEssentialsUpdate20261228-22-ymh8bw.pdf" target="_blank" rel="noopener noreferrer" class="btn-card btn-card-ghost">
+              View PDF
+            </a>
+          </div>
+        </article>
+
+        <!-- Simplilearn -->
+        <article class="glass-card cert-card reveal">
+          <div class="cert-header">
+            <div class="cert-badge emblem-sky" aria-hidden="true">
+              <i class="fa-solid fa-chart-line"></i>
+            </div>
+            <div>
+              <span class="cert-issuer">Simplilearn SkillUp</span>
+              <h4>Fundamentals of Business Analytics</h4>
+            </div>
+          </div>
+          <div class="cert-meta">Issued Dec 19, 2026 &bull; Code: 11187018</div>
+          <p class="cert-desc">
+            Business analytics frameworks translating operational and financial datasets into structured KPIs, diagnostic insights, and strategic decisions.
+          </p>
+          <div class="card-actions">
+            <a href="certificates/business%20analytics.pdf" target="_blank" rel="noopener noreferrer" class="btn-card">
+              View Certificate <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+          </div>
+        </article>
+
+        <!-- OpenLearn -->
+        <article class="glass-card cert-card reveal">
+          <div class="cert-header">
+            <div class="cert-badge emblem-amber" aria-hidden="true">
+              <i class="fa-solid fa-table-columns"></i>
+            </div>
+            <div>
+              <span class="cert-issuer">The Open University (OpenLearn)</span>
+              <h4>Data Analysis: Visualisations in Excel</h4>
+            </div>
+          </div>
+          <div class="cert-meta">Issued Dec 6, 2026 &bull; Code: B126_3</div>
+          <p class="cert-desc">
+            Systematic business decision-making in Microsoft Excel covering univariate and bivariate distributions, histograms, and scatter analysis.
+          </p>
+          <div class="card-actions">
+            <a href="certificates/data%20analysis.pdf" target="_blank" rel="noopener noreferrer" class="btn-card">
+              View Certificate <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- 6. Contact Footer -->
+    <footer id="contact">
+      <div class="glass-card contact-panel reveal">
+        <div class="contact-left">
+          <span class="section-kicker">04 / Get In Touch</span>
+          <h2>Let's Work Together</h2>
+          <p>
+            Open to international remote Data Analyst, BI Developer, and Analytics Engineer opportunities. Reach out directly for interviews, collaborations, or a live walkthrough of any dashboard above.
+          </p>
+          <a href="mailto:olanihunmaroof@gmail.com" class="btn-primary">
+            <i class="fa-regular fa-envelope"></i> Send Email
+          </a>
+        </div>
+
+        <div class="contact-list">
+          <div class="contact-item">
+            <span class="label">Location</span>
+            <span class="val">Nigeria (Remote Worldwide)</span>
+          </div>
+          <div class="contact-item">
             <span class="label">Email</span>
             <a href="mailto:olanihunmaroof@gmail.com">olanihunmaroof@gmail.com</a>
           </div>
-          <div class="contact-row">
-            <span class="label">Connect</span>
-            <div class="social-circles">
-              <a href="https://www.linkedin.com/in/olanihun-maroof-b296a6317/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
-              <a href="https://github.com/Blocksane" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
-              <a href="mailto:olanihunmaroof@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+          <div class="contact-item">
+            <span class="label">Profiles</span>
+            <div class="social-row">
+              <a href="https://www.linkedin.com/in/olanihun-maroof-b296a6317/" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+              <a href="https://github.com/Blocksane" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+              <a href="mailto:olanihunmaroof@gmail.com" class="social-btn" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
             </div>
           </div>
         </div>
-      </footer>
+      </div>
 
-    </main>
+      <div class="copyright">&copy; 2027 Olanihun Maroof &bull; Hosted on GitHub Pages</div>
+    </footer>
 
-    <div class="copyright">&copy; 2027 Olanihun Maroof &bull; Data Analytics &amp; BI Portfolio</div>
-  </div>
+  </main>
 
-  <!-- Lightweight scroll reveal + active nav highlight -->
   <script>
+    // Subtle cursor-tracking specular sheen on desktop glass cards
+    const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (canHover && !reduceMotion) {
+      document.querySelectorAll('.glass-card').forEach((card) => {
+        card.addEventListener('pointermove', (e) => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+          card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+        });
+      });
+    }
+
+    // Scroll reveal + sticky pill active section tracking
     const revealEls = document.querySelectorAll('.reveal');
     if ('IntersectionObserver' in window) {
-      const revealObserver = new IntersectionObserver((entries, obs) => {
+      const revealObs = new IntersectionObserver((entries, obs) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             entry.target.classList.add('visible');
             obs.unobserve(entry.target);
           }
         });
-      }, { threshold: 0.1 });
-      revealEls.forEach((el) => revealObserver.observe(el));
+      }, { threshold: 0.08 });
+      revealEls.forEach((el) => revealObs.observe(el));
 
-      const sections = document.querySelectorAll('#projects, #certifications, #skills, #footer');
+      const sections = document.querySelectorAll('#projects, #stack, #certifications, #contact');
       const navLinks = document.querySelectorAll('.nav-links a');
-      const navObserver = new IntersectionObserver((entries) => {
+      const navObs = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             const id = entry.target.getAttribute('id');
@@ -1293,8 +1400,8 @@
             });
           }
         });
-      }, { rootMargin: '-35% 0px -55% 0px' });
-      sections.forEach((sec) => navObserver.observe(sec));
+      }, { rootMargin: '-32% 0px -58% 0px' });
+      sections.forEach((sec) => navObs.observe(sec));
     } else {
       revealEls.forEach((el) => el.classList.add('visible'));
     }
